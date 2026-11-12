@@ -1,5 +1,5 @@
 {% macro legalDocuments(group, moreLabel, divider) %}
-<section class="legal-documents" aria-labelledby="legal-{{ group.id }}-title" data-catalog-resorts="{{ group.id }}">
+<section class="legal-documents" aria-labelledby="legal-{{ group.id }}-title">
   <div class="legal-documents__heading">
     <h2 class="legal-documents__title" id="legal-{{ group.id }}-title">{% if group.titleLines %}{% for line in group.titleLines %}{{ line }}{% if not loop.last %}<br />{% endif %}{% endfor %}{% else %}{{ group.title }}{% endif %}</h2>
     <picture class="legal-documents__divider" aria-hidden="true">

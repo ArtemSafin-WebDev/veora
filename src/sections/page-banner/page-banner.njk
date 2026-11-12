@@ -14,7 +14,7 @@
       {% if banner.action.modalId %}
       <button class="button button--{{ banner.action.variant or 'dark' }} page-banner__action" type="button" data-modal-open="{{ banner.action.modalId }}" aria-haspopup="dialog">{{ banner.action.label }}</button>
       {% elif banner.action.href %}
-      <a class="button button--{{ banner.action.variant or 'dark' }} page-banner__action" href="{{ banner.action.href }}"{% if banner.action.upcomingLabel %} data-banner-archive data-upcoming-label="{{ banner.action.upcomingLabel }}"{% endif %}>{{ banner.action.label }}</a>
+      <a class="button button--{{ banner.action.variant or 'dark' }} page-banner__action" href="{{ banner.action.href }}">{{ banner.action.label }}</a>
       {% else %}
       <button class="button button--{{ banner.action.variant or 'dark' }} page-banner__action" type="button">{{ banner.action.label }}</button>
       {% endif %}

@@ -19,14 +19,12 @@
     ],
     "action": {
       "label": "Прошедшие мероприятия",
-      "upcomingLabel": "Предстоящие мероприятия",
       "href": "/resort-afisha.html?archive=1"
     }
   },
   "catalog": {
     "label": "Каталог мероприятий",
     "emptyLabel": "В этой здравнице пока нет мероприятий.",
-    "archiveEmptyLabel": "В архиве пока нет мероприятий.",
     "navigation": {
       "id": "resort-afisha-resorts",
       "label": "Мероприятия по здравницам",

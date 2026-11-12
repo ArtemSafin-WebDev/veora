@@ -2,7 +2,7 @@
 {% from "components/filters/filters.njk" import filters %}
 {% from "components/catalog-links/catalog-links.njk" import catalogLinks %}
 {% macro catalogLayout(navigation, className='', label='', variant='', filterConfig=none, linkNavigation=none) %}
-<section class="catalog-layout container{% if variant %} catalog-layout--{{ variant }}{% endif %}{% if className %} {{ className }}{% endif %}" aria-label="{{ label }}" data-catalog-layout>
+<section class="catalog-layout container{% if variant %} catalog-layout--{{ variant }}{% endif %}{% if className %} {{ className }}{% endif %}" aria-label="{{ label }}">
   <aside class="catalog-layout__sidebar">{% if linkNavigation %}{{ catalogLinks(linkNavigation) }}{% elif filterConfig %}{{ filters(filterConfig) }}{% else %}{{ resortNavigation(navigation) }}{% endif %}</aside>
   <div class="catalog-layout__content">{{ caller() }}</div>
 </section>

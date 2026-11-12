@@ -28,10 +28,6 @@ document.querySelectorAll<HTMLElement>('[data-filters]').forEach((root) => {
     });
   });
 
-  const notify = () => {
-    const values = Object.fromEntries(Array.from(new Set(Array.from(form.elements).filter((el): el is HTMLInputElement => el instanceof HTMLInputElement).map((el) => el.name))).map((name) => [name, new FormData(form).getAll(name)]));
-    root.dispatchEvent(new CustomEvent('filters:change', { bubbles: true, detail: { values } }));
-  };
   form.addEventListener('change', (event) => {
     const input = event.target;
     if (!(input instanceof HTMLInputElement)) return;
@@ -39,7 +35,5 @@ document.querySelectorAll<HTMLElement>('[data-filters]').forEach((root) => {
     if (input.checked) siblings.forEach((item) => {
       if (input.hasAttribute('data-filter-all') || item.hasAttribute('data-filter-all')) item.checked = false;
     });
-    notify();
   });
-  form.addEventListener('submit', (event) => { event.preventDefault(); notify(); });
 });
