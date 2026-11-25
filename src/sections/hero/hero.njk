@@ -25,9 +25,15 @@
             {% for feature in page.hero.features %}<li>{{ feature }}</li>{% endfor %}
           </ul>
         {% endif %}
+        {% if page.hero.intro %}<p class="hero__intro">{{ page.hero.intro }}</p>{% endif %}
+        {% if page.hero.tags %}
+          <ul class="hero__tags">
+            {% for tag in page.hero.tags %}<li>{{ tag }}</li>{% endfor %}
+          </ul>
+        {% endif %}
       </div>
       {% from "components/booking-search/booking-search.njk" import bookingSearch %}
-      {% if page.hero.booking %}{{ bookingSearch(page.hero.booking, site.footer.booking) }}{% endif %}
+      {% if page.hero.booking %}{{ bookingSearch(page.hero.booking, page.bookingActions or site.footer.booking) }}{% endif %}
     </div>
   </div>
   <div class="hero__details">
@@ -36,11 +42,19 @@
       <span class="hero__mark">{{ icon(page.hero.brandMark, 'hero__mark-desktop', 13.1, 12.3) }}{{ icon(page.hero.brandMarkMobile, 'hero__mark-mobile', 7.22518, 6.81231) }}</span>
       <span class="hero__divider">{{ icon(page.hero.divider, 'hero__divider-desktop', 40, 0.1) }}{{ icon(page.hero.dividerMobile, 'hero__divider-mobile', 8, 0.1) }}</span>
     </div>
-    <p class="hero__description">{{ page.hero.description }}</p>
+    <p class="hero__description">{% if page.hero.descriptionLines %}{% for line in page.hero.descriptionLines %}<span class="hero__description-line">{{ line }}</span>{% if not loop.last %} {% endif %}{% endfor %}{% else %}{{ page.hero.description }}{% endif %}</p>
     {% if page.hero.text %}<p class="hero__text">{% if page.hero.textLines %}{% for line in page.hero.textLines %}<span class="hero__text-line">{{ line }}</span>{% if not loop.last %} {% endif %}{% endfor %}{% else %}{{ page.hero.text }}{% endif %}</p>{% endif %}
     {% if page.hero.action %}
       {% from "components/button/button.njk" import button %}
       {{ button(page.hero.action.label, page.hero.action.href, 'hero__action', 'gallery') }}
+    {% endif %}
+    {% if page.hero.links %}
+      {% from "components/button/button.njk" import button %}
+      <div class="hero__links">
+        {% for link in page.hero.links %}
+          {{ button(link.label, link.href, 'hero__link' + (' hero__link--' + link.viewport if link.viewport else ''), link.variant) }}
+        {% endfor %}
+      </div>
     {% endif %}
     {% if page.hero.stats %}
     <div class="hero__stats" aria-label="{{ page.hero.statsLabel }}">

@@ -1,0 +1,35 @@
+{% from "components/button/button.njk" import button %}
+{% from "components/modal/modal.njk" import modal %}
+{% set schedule = page.schedule %}
+<section class="camp-schedule container" id="schedule" aria-labelledby="schedule-title">
+  <h2 class="camp-schedule__title" id="schedule-title">{{ schedule.title }}</h2>
+  <div class="camp-schedule__list">
+    {% for shift in schedule.items %}
+      <article class="camp-schedule__card">
+        <img class="camp-schedule__image" src="{{ shift.image }}" alt="{{ shift.alt }}" loading="lazy" />
+        <div class="camp-schedule__content">
+          <h3 class="camp-schedule__name"><span class="camp-schedule__desktop">{{ schedule.season }}</span><span class="camp-schedule__mobile">{{ shift.title }}</span></h3>
+          <p class="camp-schedule__price"><span class="camp-schedule__desktop">{{ schedule.price }}</span><span class="camp-schedule__mobile">{{ schedule.priceMobile }}</span><span class="camp-schedule__price-unit">{{ schedule.priceUnit }}</span></p>
+          <ul class="camp-schedule__tags">
+            <li>{{ shift.dates }}</li>
+            <li>{{ schedule.age }}</li>
+          </ul>
+          <p class="camp-schedule__description"><span class="camp-schedule__desktop">{{ schedule.description }}</span><span class="camp-schedule__mobile">{{ schedule.descriptionMobile }}</span></p>
+          <div class="camp-schedule__actions">
+            {{ button(schedule.applyLabel, shift.applyHref, 'camp-schedule__apply', 'base') }}
+            <button class="button button--detail camp-schedule__details" type="button" data-modal-open="{{ shift.id }}" aria-haspopup="dialog" aria-controls="{{ shift.id }}">{{ schedule.detailsLabel }}</button>
+          </div>
+        </div>
+      </article>
+      {% call modal(shift.id, shift.title, site.modal.closeLabel, 'camp-schedule__dialog') %}
+        <div class="camp-schedule__dialog-body">
+          <h2>{{ shift.title }}</h2>
+          <p>{{ shift.dates }} · {{ schedule.age }}</p>
+          <p>{{ schedule.description }}</p>
+          {{ button(schedule.applyLabel, shift.applyHref, '', 'primary') }}
+        </div>
+      {% endcall %}
+    {% endfor %}
+  </div>
+  <a class="button button--dark camp-schedule__more" href="{{ schedule.more.href }}"><span class="camp-schedule__desktop">{{ schedule.more.label }}</span><span class="camp-schedule__mobile">{{ schedule.more.mobileLabel }}</span></a>
+</section>

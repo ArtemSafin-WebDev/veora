@@ -1,0 +1,28 @@
+{% from "components/icon/icon.njk" import icon %}
+<section class="camp-accommodation" id="accommodation" aria-labelledby="accommodation-title">
+  <div class="camp-accommodation__intro container">
+    <div class="camp-accommodation__brand" aria-hidden="true">
+      <span class="camp-accommodation__mark">
+        {{ icon(page.accommodation.mark, 'camp-accommodation__mark-desktop', 13.1, 12.3) }}
+        {{ icon(page.accommodation.mobileMark, 'camp-accommodation__mark-mobile', 7.22518, 6.81231) }}
+      </span>
+    </div>
+    <h2 class="camp-accommodation__title" id="accommodation-title">{{ page.gallery.title }}</h2>
+    <p class="camp-accommodation__description">
+      {% for line in page.accommodation.description %}{{ line }}{% if not loop.last %}<br />{% endif %}{% endfor %}
+    </p>
+  </div>
+  <div class="camp-accommodation__gallery container">
+    <div class="swiper camp-accommodation__slider" data-camp-accommodation-slider>
+      <div class="swiper-wrapper">
+        {% set galleryCardVariant = 'photo' %}
+        {% for card in page.gallery.items %}
+          <div class="swiper-slide camp-accommodation__slide camp-accommodation__slide--{{ card.size }}">
+            {% include "components/gallery-card/gallery-card.njk" %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% include "components/gallery-modal/gallery-modal.njk" %}

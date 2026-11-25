@@ -1,0 +1,11 @@
+.camp-gallery {
+  --infinite-gallery-desktop-start: 6.8rem;
+
+  margin-bottom: 10.8rem;
+
+  .infinite-gallery__slide--narrow .infinite-gallery__image { object-position: 36.3% center; }
+}
+
+@media (max-width: 600px) {
+  .camp-gallery { margin-bottom: 8rem; }
+}

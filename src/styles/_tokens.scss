@@ -3,7 +3,8 @@
 :root,
 body.theme-beige,
 body.theme-dark-blue,
-body.theme-burgundy {
+body.theme-burgundy,
+body.theme-orange {
   --theme-50: #fefefc;
   --theme-100: #eff0ef;
   --theme-200: #dee1df;
@@ -178,7 +179,8 @@ body.theme-burgundy {
 }
 
 body.theme-dark-blue,
-body.theme-burgundy {
+body.theme-burgundy,
+body.theme-orange {
   --button-primary-active-background: var(--theme-100);
   --button-neutral-hover-background: var(--theme-50);
   --button-outline-hover-background: var(--color-accent);
@@ -247,4 +249,20 @@ body.theme-burgundy {
   --special-offers-backdrop-display: block;
   --search-page-background: var(--color-page-background);
   --faq-page-background: var(--color-page-background);
+}
+
+// Figma: territory/childhood, homepage of the children's camp (2114:1762).
+body.theme-orange {
+  --theme-50: #f7eae3;
+  --theme-100: #eed4c6;
+  --theme-200: #e2b79f;
+  --theme-300: #d79978;
+  --theme-400: #ca794d;
+  --theme-500: #bb683d;
+  --theme-600: #ac572d;
+  --theme-700: #944b27;
+  --theme-800: #7c3f20;
+  --color-booking-guest-caption: var(--theme-200);
+  --color-booking-caption-mobile: var(--theme-500);
+  --color-map-route: var(--color-accent);
 }

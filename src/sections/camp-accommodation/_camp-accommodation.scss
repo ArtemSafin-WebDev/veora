@@ -1,0 +1,65 @@
+.camp-accommodation {
+  margin-bottom: 10.8rem;
+
+  &__intro { text-align: center; }
+  &__brand { display: flex; align-items: center; justify-content: space-between; }
+  &__brand::before, &__brand::after { width: min(31.1%, 40rem); border-top: 1px solid var(--theme-200); content: ''; }
+
+  &__mark {
+    display: grid;
+    place-items: center;
+    width: 14rem;
+    height: 13rem;
+    border-radius: 999rem;
+    background: var(--color-accent);
+  }
+  &__mark-mobile { display: none; }
+
+  &__title {
+    margin: 4.4rem 0 0;
+    font-size: 6.4rem;
+    font-weight: 400;
+    line-height: 6.4rem;
+    letter-spacing: -.448rem;
+  }
+
+  &__description {
+    margin: 4.4rem auto 4rem;
+    color: var(--color-text-inverse-soft);
+    font-size: 1.6rem;
+    line-height: 2rem;
+    letter-spacing: -.032rem;
+  }
+
+  &__slider .swiper-wrapper {
+    display: grid;
+    grid-template-columns: minmax(0, 530fr) minmax(0, 314fr) minmax(0, 422fr);
+    gap: 1rem;
+  }
+  &__slide--wide { order: -1; }
+  &__slide .gallery-card__open-icon {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media (max-width: 600px) {
+  .camp-accommodation {
+    margin-bottom: 9.5rem;
+
+    &__brand::before, &__brand::after { width: min(25%, 8rem); }
+    &__mark { width: 7.8rem; height: 7.2rem; }
+    &__mark-desktop { display: none; }
+    &__mark-mobile { display: block; }
+    &__title { margin-top: 2.4rem; font-size: 4rem; line-height: 4rem; letter-spacing: -.24rem; }
+    &__description { margin: 2.4rem auto; font-size: 1.4rem; line-height: 1.8rem; letter-spacing: -.014rem; }
+    &__gallery { padding-inline: 0; }
+    &__slider .swiper-wrapper { display: flex; gap: 0; }
+    &__slide { width: 28rem; }
+    &__slide--wide { order: 0; }
+    &__slide .gallery-card { height: 28rem; }
+    &__slide .gallery-card__open-icon { display: none; }
+  }
+}

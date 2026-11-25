@@ -17,6 +17,9 @@
 }
 
 .page-contacts--resort .contacts-map { --color-map-route: #576258; margin-bottom: 4rem; }
+.theme-orange .contacts-map { margin-bottom: 13rem; }
+
+.contacts-map[data-map-hide-open-button] .ymaps3--control:has(> button > .ymaps3--open-maps-button) { display: none; }
 
 @media (max-width: 600px) {
   .contacts-map {
@@ -27,4 +30,17 @@
     &__route { display: none; }
   }
   .page-contacts--resort .contacts-map { margin-bottom: 3.2rem; }
+  .theme-orange .contacts-map { margin-bottom: 8rem; }
+  .contacts-map--mobile-route {
+    .contacts-map__route {
+      right: auto;
+      left: 50%;
+      display: inline-flex;
+      min-height: 4rem;
+      padding-inline: 1.8rem;
+      border-radius: 1.2rem;
+      font-size: 1.4rem;
+      transform: translateX(-50%);
+    }
+  }
 }

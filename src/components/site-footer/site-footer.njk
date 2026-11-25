@@ -1,15 +1,16 @@
 {% from "components/icon/icon.njk" import icon %}
 {% set footerPage = page.footer or {} %}
+{% set address = footerPage.address or site.footer.address %}
 <footer class="site-footer{% if footerPage.variant %} site-footer--{{ footerPage.variant }}{% endif %}{% if footerPage.compactNavigation %} site-footer--compact-navigation{% endif %}">
   <div class="site-footer__surface">
     <div class="site-footer__inner container">
       <a class="site-footer__mark" href="{{ footerPage.homeHref or '/' }}" aria-label="{{ site.brand.ariaLabel }}">
-        {{ icon('footer-brand-mark', 'site-footer__mark-desktop', 6.5, 6.2) }}
+        {{ icon(footerPage.mark or 'footer-brand-mark', 'site-footer__mark-desktop', 6.5, 6.2) }}
         {{ icon(footerPage.mobileMark or 'footer-brand-mark-mobile', 'site-footer__mark-mobile', 4.81678, 4.54154) }}
       </a>
 
       <div class="site-footer__brand" aria-label="Веора">
-        {{ icon('footer-brand-heading', 'site-footer__brand-desktop', 128.4, 3.2) }}
+        {{ icon(footerPage.wordmark or 'footer-brand-heading', 'site-footer__brand-desktop', 128.4, 3.2) }}
         {{ icon(footerPage.mobileWordmark or 'footer-wordmark', 'site-footer__brand-mobile', 11.1, 3.2) }}
       </div>
 
@@ -17,7 +18,7 @@
         <nav class="site-footer__navigation" aria-label="Навигация в подвале">
           {% for group in footerPage.navigation or site.footer.navigation %}
             <div class="site-footer__nav-group">
-              <h2 class="site-footer__label">{{ group.title }}</h2>
+              {% if group.title %}<h2 class="site-footer__label">{{ group.title }}</h2>{% endif %}
               <ul class="site-footer__links">
                 {% for link in group.links %}
                   <li><a href="{{ link.href }}">{% if link.mobileLabel %}<span class="site-footer__desktop-label">{{ link.label }}</span><span class="site-footer__mobile-label">{{ link.mobileLabel }}</span>{% else %}{{ link.label }}{% endif %}</a></li>
@@ -29,7 +30,7 @@
 
         <div class="site-footer__actions">
           <div class="site-footer__booking">
-            {% for item in site.footer.booking %}
+            {% for item in page.bookingActions or site.footer.booking %}
               <a class="site-footer__booking-card site-footer__booking-card--{{ item.variant }}" href="{{ item.href }}">
                 <span class="site-footer__booking-title">{{ item.title }}</span>
                 <span class="site-footer__booking-cta">{% if footerPage.mobileBookingLabel %}<span class="site-footer__desktop-label">{{ footerPage.bookingLabel or item.cta }}</span><span class="site-footer__mobile-label">{{ footerPage.mobileBookingLabel }}</span>{% else %}{{ footerPage.bookingLabel or item.cta }}{% endif %}</span>
@@ -50,8 +51,8 @@
 
       <div class="site-footer__details">
         <div class="site-footer__detail site-footer__detail--address">
-          <h2 class="site-footer__label">{{ site.footer.address.label }}</h2>
-          <p class="site-footer__detail-value">{{ site.footer.address.value }}</p>
+          <h2 class="site-footer__label">{{ address.label }}</h2>
+          <p class="site-footer__detail-value">{{ address.value }}</p>
         </div>
         <div class="site-footer__detail site-footer__detail--hours">
           <h2 class="site-footer__label">{{ site.footer.hours.label }}</h2>

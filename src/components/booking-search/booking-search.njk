@@ -14,7 +14,7 @@
   <div class="booking-search__actions">
     {% for item in actions %}
       <a class="booking-search__action booking-search__action--{{ item.variant }}" href="{{ item.href }}">
-        <span class="booking-search__action-title">{{ item.title }}</span>
+        <span class="booking-search__action-title">{% if item.desktopTitle %}<span class="booking-search__title-desktop">{{ item.desktopTitle }}</span><span class="booking-search__title-mobile">{{ item.title }}</span>{% else %}{{ item.title }}{% endif %}</span>
         <span class="booking-search__action-cta">{{ item.cta }}</span>
       </a>
     {% endfor %}

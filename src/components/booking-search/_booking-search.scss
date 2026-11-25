@@ -1,4 +1,6 @@
 .booking-search {
+  &__title-mobile { display: none; }
+
   display: flex;
   flex-direction: column;
   gap: .6rem;
@@ -138,6 +140,8 @@
 
 @media (max-width: 600px) {
   .booking-search {
+    &__title-desktop { display: none; }
+    &__title-mobile { display: inline; }
     width: 100%;
     gap: .4rem;
 

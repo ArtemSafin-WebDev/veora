@@ -1,0 +1,49 @@
+.camp-stay {
+  --camp-curve-start: 6.5rem;
+  --camp-curve-height: 26.8rem;
+  --camp-background-start: calc(var(--camp-curve-start) + var(--camp-curve-height));
+
+  position: relative;
+  isolation: isolate;
+  margin-bottom: 9.7rem;
+  padding-bottom: 9.9rem;
+  background: linear-gradient(transparent var(--camp-background-start), var(--color-accent) var(--camp-background-start));
+  color: var(--color-text-inverse);
+
+  &::before,
+  &::after {
+    position: absolute;
+    z-index: -1;
+    inset-inline: 0;
+    content: '';
+    pointer-events: none;
+  }
+
+  &::before {
+    top: var(--camp-curve-start);
+    height: var(--camp-curve-height);
+    background: url('/assets/polyus/section-curve.svg') center bottom / 100% 198.502rem no-repeat;
+    transform: rotate(180deg);
+  }
+
+  &::after {
+    inset-block: var(--camp-background-start) 0;
+    background:
+      url('/assets/polyus/section-glow-left.svg') left -109.5rem top 0 / 219.1rem 219.1rem no-repeat,
+      url('/assets/polyus/section-glow-right.svg') right -63.8rem top -27.8rem / 173.1rem 173.1rem no-repeat;
+    mask-image: linear-gradient(transparent, #000 7rem);
+  }
+}
+
+@media (max-width: 600px) {
+  .camp-stay {
+    --camp-curve-start: 3.6rem;
+    --camp-curve-height: 7.1rem;
+
+    margin-bottom: 7rem;
+    padding-bottom: 4.5rem;
+
+    &::before { background: url('/assets/polyus/section-curve-mobile.svg') center top / 100% 241.25rem no-repeat; transform: none; }
+    &::after { display: none; }
+  }
+}

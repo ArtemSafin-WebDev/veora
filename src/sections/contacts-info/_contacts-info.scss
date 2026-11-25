@@ -3,6 +3,7 @@
   color: var(--color-text-secondary);
 
   &__container { display: grid; grid-template-columns: 59% minmax(0, 1fr) auto; align-items: start; }
+  &__title { margin: 0 0 4rem; font-size: 6.4rem; font-weight: 400; line-height: 6.4rem; letter-spacing: -.448rem; }
   &__office { max-width: 63.7rem; }
   &__label { margin: 0 0 1rem; color: var(--color-text-muted); font-size: 1.6rem; font-weight: 400; line-height: 2rem; letter-spacing: -.032rem; }
   &__value { display: block; margin: 0; font-size: 2rem; font-weight: 500; font-style: normal; line-height: 2.4rem; letter-spacing: -.08rem; text-decoration: none; }
@@ -21,6 +22,12 @@ body.page-contacts--resort .contacts-info {
   color: var(--color-text-primary);
 }
 
+.theme-orange .contacts-info {
+  color: var(--color-text-primary);
+
+  &__label, &__callback { color: var(--color-accent); }
+}
+
 @media (min-width: 601px) and (max-width: 1000px) {
   .contacts-info {
     &__container { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem; }
@@ -33,6 +40,7 @@ body.page-contacts--resort .contacts-info {
     margin-bottom: 3.2rem;
 
     &__container { display: flex; flex-direction: column; gap: 2rem; }
+    &__title { margin-bottom: 3.2rem; font-size: 4rem; line-height: 4rem; letter-spacing: -.24rem; }
     &__label, &__callback { font-size: 1.4rem; line-height: 1.8rem; letter-spacing: -.014rem; }
     &__value { font-size: 1.6rem; line-height: 1.8rem; letter-spacing: -.064rem; }
     &__communication { align-items: flex-start; text-align: left; }
@@ -42,4 +50,5 @@ body.page-contacts--resort .contacts-info {
     color: var(--color-accent);
     .contacts-info__label, .contacts-info__callback { color: inherit; }
   }
+
 }

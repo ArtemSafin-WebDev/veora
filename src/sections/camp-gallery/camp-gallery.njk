@@ -1,0 +1,4 @@
+{% from "components/infinite-gallery/infinite-gallery.njk" import infiniteGallery %}
+<section class="camp-gallery" aria-label="{{ page.campGallery.label }}">
+  {{ infiniteGallery(page.campGallery) }}
+</section>

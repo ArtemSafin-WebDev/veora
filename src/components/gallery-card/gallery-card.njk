@@ -14,5 +14,6 @@
     {% if card.mobileImage %}<source media="(max-width: 600px)" srcset="{{ card.mobileImage }}" />{% endif %}
     <img class="gallery-card__image" src="{{ card.image }}" alt="{{ card.alt }}" loading="lazy" />
   </picture>
+  {% if card.openIcon %}{{ icon(card.openIcon, 'gallery-card__open-icon', 3) }}{% endif %}
   {% if label %}<span class="gallery-card__label">{{ label }}{% if card.catalog %}{{ icon('gallery-catalog-arrow', 'gallery-card__arrow', 2.4) }}{% endif %}</span>{% endif %}
 {% if card.catalog %}</a>{% else %}</button>{% endif %}

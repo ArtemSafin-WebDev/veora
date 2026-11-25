@@ -1,0 +1,10 @@
+{% extends "layout.njk" %}
+{% block content %}
+  {% include "sections/hero/hero.njk" %}
+  {% include "sections/camp-gallery/camp-gallery.njk" %}
+  {% include "sections/camp-stay/camp-stay.njk" %}
+  <div id="contacts">
+    {% include "sections/contacts-info/contacts-info.njk" %}
+    {% include "sections/contacts-map/contacts-map.njk" %}
+  </div>
+{% endblock %}

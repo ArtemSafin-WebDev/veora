@@ -12,7 +12,8 @@
     "groups": [
       { "id": "main", "title": "Основной сайт", "countLabel": "Страниц:" },
       { "id": "resort", "title": "Здравница", "countLabel": "Страниц:" },
-      { "id": "rest", "title": "Территория отдыха", "countLabel": "Страниц:" }
+      { "id": "rest", "title": "Территория отдыха", "countLabel": "Страниц:" },
+      { "id": "childhood", "title": "Территория детства", "countLabel": "Страниц:" }
     ]
   }
 }

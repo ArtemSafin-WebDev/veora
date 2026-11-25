@@ -159,6 +159,10 @@
   &--resort &__credit { margin-top: 0.4rem; }
   &--resort &__credit img { width: 12.0489rem; height: 2.62rem; }
   &--resort &__inner { padding-bottom: 1.5rem; }
+
+  &--camp &__main { grid-template-columns: minmax(0, 1fr) 42.2rem; min-height: 21.4rem; }
+  &--camp &__navigation { grid-template-columns: 1fr; }
+  &--camp &__links { margin-top: 0; line-height: 1.8rem; }
 }
 
 @media (min-width: 601px) and (max-width: 1200px) {
@@ -238,5 +242,13 @@
     .site-footer__detail--hours, .site-footer__detail--contacts { opacity: 0.8; }
     .site-footer__bottom { margin-top: 3rem; padding-top: 2.9rem; }
     .site-footer__privacy, .site-footer__credit { margin-top: 0; }
+  }
+
+  .site-footer--camp {
+    .site-footer__mark { background: var(--footer-background); }
+    .site-footer__main { min-height: 0; }
+    .site-footer__booking { opacity: 1; }
+    .site-footer__booking-title, .site-footer__booking-cta { font-family: 'Golos Text Variable', sans-serif; }
+    .site-footer__booking-card--guest { background: var(--color-text-muted); }
   }
 }

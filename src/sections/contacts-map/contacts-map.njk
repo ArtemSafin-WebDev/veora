@@ -1,4 +1,4 @@
-<section class="contacts-map" aria-label="{{ page.map.label }}" data-contacts-map data-api-key="{{ page.map.apiKey }}" data-longitude="{{ page.map.coordinates[0] }}" data-latitude="{{ page.map.coordinates[1] }}" data-zoom="{{ page.map.zoom }}">
+<section class="contacts-map{% if page.map.route and page.map.mobileRoute %} contacts-map--mobile-route{% endif %}" aria-label="{{ page.map.label }}" data-contacts-map data-api-key="{{ page.map.apiKey }}" data-longitude="{{ page.map.coordinates[0] }}" data-latitude="{{ page.map.coordinates[1] }}" data-zoom="{{ page.map.zoom }}"{% if page.map.hideOpenMapsButton %} data-map-hide-open-button{% endif %}>
   <div class="contacts-map__container container">
     <div class="contacts-map__frame{% if page.map.route %} contacts-map__frame--route{% endif %}">
       <div class="contacts-map__canvas" data-map-canvas aria-label="{{ page.map.label }}"></div>

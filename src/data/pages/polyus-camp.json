@@ -1,0 +1,407 @@
+{
+  "title": "Детский лагерь «Полюс»",
+  "description": "Детский оздоровительный лагерь «Полюс» в Московской области. Размещение, расписание смен и контакты.",
+  "activePage": "home",
+  "directoryGroup": "childhood",
+  "theme": "orange",
+  "resortHeader": {
+    "variant": "direct",
+    "name": "ДОЛ Полюс",
+    "nameLines": [
+      "ДОЛ",
+      "Полюс"
+    ],
+    "homeHref": "/polyus-camp.html",
+    "mark": "polyus-header",
+    "menuMark": "polyus-menu",
+    "closeIcon": "polyus-menu-close",
+    "links": [
+      {
+        "label": "Размещение",
+        "href": "#accommodation"
+      },
+      {
+        "label": "Расписание смен",
+        "href": "#schedule"
+      },
+      {
+        "label": "Правовая информация",
+        "href": "/legal.html"
+      },
+      {
+        "label": "Контакты",
+        "href": "#contacts"
+      }
+    ]
+  },
+  "footer": {
+    "variant": "camp",
+    "homeHref": "/polyus-camp.html",
+    "copyrightYear": 2025,
+    "creditImage": "/assets/polyus/creative-team.svg",
+    "bookingLabel": "забронировать",
+    "mobileBookingLabel": "Забронировать",
+    "mark": "polyus-footer",
+    "mobileMark": "polyus-footer-mobile",
+    "wordmark": "polyus-footer-heading",
+    "mobileWordmark": "polyus-footer-heading-mobile",
+    "navigation": [
+      {
+        "links": [
+          {
+            "label": "Размещение",
+            "href": "#accommodation"
+          },
+          {
+            "label": "Расписание смен",
+            "href": "#schedule"
+          },
+          {
+            "label": "Правовая информация",
+            "href": "/legal.html"
+          },
+          {
+            "label": "Контакты",
+            "href": "#contacts"
+          }
+        ]
+      }
+    ],
+    "address": {
+      "label": "Центральный офис:",
+      "value": "Москва, ул. Красная Сосна, д. 7, стр. 2"
+    }
+  },
+  "hero": {
+    "variant": "resort",
+    "detailVariant": "camp",
+    "titleLines": [
+      "Детский лагерь",
+      "«Полюс»"
+    ],
+    "image": "/assets/polyus/hero.webp",
+    "mobileImage": "/assets/polyus/hero-mobile.webp",
+    "intro": "Расположенная в живописном уголке, вдали от городской суеты, здравница уже более полувека принимает гостей со всей России, предлагая индивидуальные программы оздоровления и отдыха.",
+    "tags": [
+      "Московская область",
+      "от 7 до 15 лет включительно"
+    ],
+    "brandMark": "polyus-hero",
+    "brandMarkMobile": "polyus-hero-mobile",
+    "divider": "hero-divider",
+    "dividerMobile": "hero-divider-mobile",
+    "backLink": {
+      "label": "Перейти на основной сайт",
+      "href": "/index.html",
+      "icon": "hero-back-resort"
+    },
+    "text": "Детский оздоровительный комплекс «Полюс» – это место, где соединяются дружеская атмосфера, спортивные активности, тематические игры и разнообразные развлечения",
+    "links": [
+      {
+        "label": "Документы",
+        "href": "/legal.html#legal-organization-title",
+        "variant": "gallery"
+      },
+      {
+        "label": "Контактная информация",
+        "href": "#contacts",
+        "variant": "detail",
+        "viewport": "desktop"
+      },
+      {
+        "label": "Правовая информация",
+        "href": "/legal.html",
+        "variant": "detail",
+        "viewport": "mobile"
+      }
+    ],
+    "booking": {
+      "label": "Подбор отдыха",
+      "resortSelect": {
+        "id": "booking-resort",
+        "label": "Размещение",
+        "groups": [
+          {
+            "label": "Здравница",
+            "name": "resort",
+            "options": [
+              {
+                "value": "",
+                "label": "Выберите здравницу",
+                "summary": "Выберите здравницу"
+              },
+              {
+                "value": "Балтийские пески",
+                "label": "Балтийские пески",
+                "summary": "Балтийские пески"
+              },
+              {
+                "value": "Золотые пески",
+                "label": "Золотые пески",
+                "summary": "Золотые пески"
+              },
+              {
+                "value": "Полюс",
+                "label": "Полюс",
+                "summary": "Полюс",
+                "selected": true
+              },
+              {
+                "value": "Солнечный городок",
+                "label": "Солнечный городок",
+                "summary": "Солнечный городок"
+              },
+              {
+                "value": "Южный",
+                "label": "Южный",
+                "summary": "Южный"
+              }
+            ]
+          }
+        ]
+      },
+      "datesLabel": "Заезд и выезд",
+      "datesValue": "01.05.25 - 02.05.25",
+      "arrivalValue": "2025-05-01",
+      "departureValue": "2025-05-02",
+      "guestSelect": {
+        "id": "booking-guests",
+        "label": "Гости",
+        "keepOpen": true,
+        "groups": [
+          {
+            "label": "Взрослые",
+            "name": "adults",
+            "options": [
+              {
+                "value": "1",
+                "label": "1 взрослый",
+                "summary": "1 взрослый"
+              },
+              {
+                "value": "2",
+                "label": "2 взрослых",
+                "summary": "2 взрослых",
+                "selected": true
+              },
+              {
+                "value": "3",
+                "label": "3 взрослых",
+                "summary": "3 взрослых"
+              },
+              {
+                "value": "4",
+                "label": "4 взрослых",
+                "summary": "4 взрослых"
+              }
+            ]
+          },
+          {
+            "label": "Дети",
+            "name": "children",
+            "options": [
+              {
+                "value": "0",
+                "label": "Без детей",
+                "summary": ""
+              },
+              {
+                "value": "1",
+                "label": "1 ребенок",
+                "summary": "1 ребенок",
+                "selected": true
+              },
+              {
+                "value": "2",
+                "label": "2 ребенка",
+                "summary": "2 ребенка"
+              },
+              {
+                "value": "3",
+                "label": "3 ребенка",
+                "summary": "3 ребенка"
+              }
+            ]
+          }
+        ]
+      },
+      "chevron": "hero-chevron"
+    },
+    "descriptionLines": [
+      "Детский оздоровительный лагерь",
+      "«Полюс»"
+    ]
+  },
+  "campGallery": {
+    "label": "Фотографии природы и территории",
+    "scrollLabel": "Лента фотографий",
+    "variant": "marquee",
+    "items": [
+      {
+        "src": "/assets/polyus/river.webp",
+        "alt": "Сплав по горной реке",
+        "size": "medium",
+        "order": "last-mobile"
+      },
+      {
+        "src": "/assets/polyus/pool.webp",
+        "alt": "Открытый бассейн",
+        "viewport": "mobile"
+      },
+      {
+        "src": "/assets/polyus/lake.webp",
+        "alt": "Озеро у подножия горы",
+        "size": "narrow"
+      },
+      {
+        "src": "/assets/polyus/meadow.webp",
+        "alt": "Река и луг на закате",
+        "size": "wide",
+        "viewport": "desktop"
+      },
+      {
+        "src": "/assets/polyus/lake.webp",
+        "alt": "",
+        "size": "narrow",
+        "viewport": "desktop"
+      }
+    ]
+  },
+  "accommodation": {
+    "mark": "polyus-accommodation",
+    "mobileMark": "polyus-accommodation-mobile",
+    "description": [
+      "Дети проживают в комфортных 3-хместных номерах с удобствами.",
+      "Включено 5-разовое питание."
+    ]
+  },
+  "gallery": {
+    "title": "Размещение",
+    "modal": {
+      "id": "camp-accommodation-gallery",
+      "openLabel": "Открыть фотографию",
+      "previousLabel": "Предыдущая фотография",
+      "nextLabel": "Следующая фотография"
+    },
+    "items": [
+      {
+        "image": "/assets/polyus/room.webp",
+        "alt": "Трёхместный номер",
+        "size": "narrow",
+        "openIcon": "polyus-photo-open"
+      },
+      {
+        "image": "/assets/polyus/dining.webp",
+        "alt": "Столовая детского лагеря",
+        "size": "wide",
+        "openIcon": "polyus-photo-open"
+      },
+      {
+        "image": "/assets/polyus/gym.webp",
+        "alt": "Спортивный зал",
+        "size": "medium",
+        "openIcon": "polyus-photo-open-rounded"
+      }
+    ]
+  },
+  "schedule": {
+    "title": "Расписание смен",
+    "season": "Лето 2026",
+    "price": "от 59 766 руб./",
+    "priceUnit": "за смену",
+    "age": "от 7 до 15 лет включительно",
+    "description": "Ура, каникулы! А значит новые открытия, активности на свежем воздухе, спортивные развлечения, игры и, конечно, дружеская атмосфера помогут сделать лето незабываемым!",
+    "applyLabel": "Оставить заявку",
+    "detailsLabel": "Подробнее",
+    "more": {
+      "label": "Показать еще",
+      "href": "/afisha.html",
+      "mobileLabel": "Подробнее"
+    },
+    "items": [
+      {
+        "id": "camp-shift-june",
+        "title": "Первая смена",
+        "dates": "07.06.2026 - 27.06.2026",
+        "image": "/assets/polyus/shift-june.webp",
+        "alt": "Дети сложили ладони перед командной игрой",
+        "applyHref": "mailto:sozvezdie@s.ru?subject=%D0%94%D0%9E%D0%9B%20%C2%AB%D0%9F%D0%BE%D0%BB%D1%8E%D1%81%C2%BB%20%E2%80%94%20%D0%BF%D0%B5%D1%80%D0%B2%D0%B0%D1%8F%20%D1%81%D0%BC%D0%B5%D0%BD%D0%B0%20%2807.06.2026%20-%2027.06.2026%29"
+      },
+      {
+        "id": "camp-shift-july",
+        "title": "Вторая смена",
+        "dates": "05.07.2026 - 25.07.2026",
+        "image": "/assets/polyus/shift-july.webp",
+        "alt": "Дети смотрят в камеру",
+        "applyHref": "mailto:sozvezdie@s.ru?subject=%D0%94%D0%9E%D0%9B%20%C2%AB%D0%9F%D0%BE%D0%BB%D1%8E%D1%81%C2%BB%20%E2%80%94%20%D0%B2%D1%82%D0%BE%D1%80%D0%B0%D1%8F%20%D1%81%D0%BC%D0%B5%D0%BD%D0%B0%20%2805.07.2026%20-%2025.07.2026%29"
+      },
+      {
+        "id": "camp-shift-august",
+        "title": "Третья смена",
+        "dates": "02.08.2026 - 22.08.2026",
+        "image": "/assets/polyus/shift-august.webp",
+        "alt": "Дети играют на летней площадке",
+        "applyHref": "mailto:sozvezdie@s.ru?subject=%D0%94%D0%9E%D0%9B%20%C2%AB%D0%9F%D0%BE%D0%BB%D1%8E%D1%81%C2%BB%20%E2%80%94%20%D1%82%D1%80%D0%B5%D1%82%D1%8C%D1%8F%20%D1%81%D0%BC%D0%B5%D0%BD%D0%B0%20%2802.08.2026%20-%2022.08.2026%29"
+      }
+    ],
+    "descriptionMobile": "Одной из приоритетных задач общества и государства является воспитание, социально-педагогическая поддержка становления...",
+    "priceMobile": "от 59 766₽/"
+  },
+  "contacts": {
+    "label": "Контакты центрального офиса",
+    "officeLabel": "Центральный офис:",
+    "organization": "Частное учреждение \"Здоровье и отдых\"",
+    "address": "129337, Москва г, вн.тер.г. муниципальный округ Ярославский, ул. Красная Сосна, д. 7, стр. 2, помещ. 1/92",
+    "hours": {
+      "label": "Время работы:",
+      "days": "Пн–Пт:",
+      "time": "09:00 – 18:00"
+    },
+    "communication": {
+      "label": "Контакты для связи:",
+      "phone": "+7 495 123-45-67",
+      "phoneHref": "tel:+74951234567",
+      "callbackLabel": "заказать звонок",
+      "callbackHref": "tel:+74951234567",
+      "email": "sozvezdie@s.ru"
+    },
+    "title": "Контакты"
+  },
+  "map": {
+    "mobileRoute": true,
+    "hideOpenMapsButton": true,
+    "label": "Центральный офис на карте",
+    "apiKey": "f9c6d4db-889e-416b-9ec2-61876d055dd4",
+    "coordinates": [
+      37.686931,
+      55.848695
+    ],
+    "zoom": 15,
+    "loadingLabel": "Карта загружается…",
+    "errorLabel": "Не удалось загрузить карту.",
+    "linkLabel": "Открыть адрес в Яндекс Картах",
+    "href": "https://yandex.ru/maps/?ll=37.686931%2C55.848695&z=16&pt=37.686931%2C55.848695%2Cpm2rdm",
+    "route": {
+      "label": "Построить маршрут",
+      "href": "https://yandex.ru/maps/?rtext=~55.848695%2C37.686931&rtt=auto"
+    },
+    "previewImage": "/assets/polyus/map.webp",
+    "previewAlt": "Схема расположения офиса на улице Красная Сосна, дом 7, строение 2"
+  },
+  "bookingActions": [
+    {
+      "variant": "staff",
+      "title": "Сотрудникам организации",
+      "cta": "Забронировать",
+      "href": "mailto:sozvezdie@s.ru?subject=%D0%91%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B2%20%D0%94%D0%9E%D0%9B%20%C2%AB%D0%9F%D0%BE%D0%BB%D1%8E%D1%81%C2%BB%20%E2%80%94%20%D1%81%D0%BE%D1%82%D1%80%D1%83%D0%B4%D0%BD%D0%B8%D0%BA%D0%B0%D0%BC%20%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8",
+      "desktopTitle": "Сотрудникам компаний"
+    },
+    {
+      "variant": "guest",
+      "title": "Внешним гостям",
+      "cta": "Забронировать",
+      "href": "mailto:sozvezdie@s.ru?subject=%D0%91%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B2%20%D0%94%D0%9E%D0%9B%20%C2%AB%D0%9F%D0%BE%D0%BB%D1%8E%D1%81%C2%BB%20%E2%80%94%20%D0%B2%D0%BD%D0%B5%D1%88%D0%BD%D0%B8%D0%BC%20%D0%B3%D0%BE%D1%81%D1%82%D1%8F%D0%BC",
+      "desktopTitle": "Гостям санатория"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+.hero--camp {
+  --hero-gallery-gap: 7.3rem;
+
+  overflow: visible;
+  margin-bottom: var(--hero-gallery-gap);
+
+  &::before,
+  &::after {
+    bottom: calc(-1 * var(--hero-gallery-gap));
+    mask-image: linear-gradient(#000 calc(100% - var(--hero-gallery-gap)), transparent);
+  }
+
+  &::before { background-image: url('/assets/polyus/texture.webp'); }
+  &::after {
+    inset-inline: 0;
+    top: 0;
+    width: auto;
+    height: auto;
+    background: url('/assets/polyus/hero-glow.svg') center 41.8rem / 123.2rem 123.2rem no-repeat;
+    transform: none;
+  }
+
+  .hero__lead { min-height: 71.8rem; padding-top: 16.1rem; }
+  .hero__visual { clip-path: none; }
+  .hero__image { object-position: center bottom; }
+  .hero__heading { align-self: start; }
+  .hero__intro {
+    width: 53rem;
+    max-width: 100%;
+    margin: 2.1rem 0 0;
+    font-size: 1.6rem;
+    line-height: 2rem;
+    letter-spacing: -.032rem;
+  }
+
+  .hero__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem;
+    margin: 2.1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hero__tags li {
+    padding: .8rem 1.2rem;
+    border-radius: 1.2rem;
+    background: var(--color-surface);
+    color: var(--color-accent);
+    font-size: 1.2rem;
+    line-height: 1.6rem;
+    letter-spacing: -.024rem;
+  }
+
+  .hero__details { padding-bottom: 0; }
+  .hero__description-line { display: block; }
+  .hero__text { color: var(--color-text-subtle); }
+  .hero__links { display: flex; justify-content: center; flex-wrap: wrap; margin-top: 2.8rem; }
+  .hero__link { padding-inline: 1.8rem; border-radius: 1.2rem; color: var(--color-accent); line-height: 1.2rem; }
+  .hero__link.button--gallery { border-color: var(--color-accent); }
+  .hero__link--mobile { display: none; }
+}
+
+@media (max-width: 600px) {
+  .hero--camp {
+    --hero-gallery-gap: 4rem;
+
+    .hero__visual::after { background: url('/assets/polyus/hero-shade-mobile.svg') center bottom / 100% 100% no-repeat; }
+    .hero__lead { justify-content: space-between; min-height: 71.1rem; padding-top: 14.6rem; }
+    .hero__heading { align-self: stretch; }
+    .hero__intro { font-size: 1.2rem; line-height: 1.6rem; letter-spacing: -.024rem; }
+    .hero__description { max-width: 33.6rem; }
+    .hero__description-line { display: inline; }
+    .hero__links { margin-top: 4rem; }
+    .hero__link { padding-inline: 1.6rem; border-radius: .6rem; color: var(--color-text-secondary); line-height: 1.4rem; }
+    .hero__link.button--gallery { border-color: var(--theme-400); }
+    .hero__link--desktop { display: none; }
+    .hero__link--mobile { display: inline-flex; }
+  }
+}

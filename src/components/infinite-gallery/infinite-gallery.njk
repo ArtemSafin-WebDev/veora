@@ -1,9 +1,9 @@
 {% macro infiniteGallery(config) %}
-<div class="infinite-gallery" data-infinite-gallery tabindex="0" role="region" aria-label="{{ config.scrollLabel }}">
+<div class="infinite-gallery{% if config.variant %} infinite-gallery--{{ config.variant }}{% endif %}" data-infinite-gallery{% if config.variant == 'marquee' %} data-infinite-gallery-desktop{% endif %} tabindex="0" role="region" aria-label="{{ config.scrollLabel }}">
   <div class="infinite-gallery__track" data-infinite-gallery-track>
     <div class="infinite-gallery__group" data-infinite-gallery-group>
       {% for image in config.items %}
-      <div class="infinite-gallery__slide">
+      <div class="infinite-gallery__slide{% if image.size %} infinite-gallery__slide--{{ image.size }}{% endif %}{% if image.viewport %} infinite-gallery__slide--{{ image.viewport }}{% endif %}{% if image.order %} infinite-gallery__slide--{{ image.order }}{% endif %}">
         <img class="infinite-gallery__image" src="{{ image.src }}" alt="{{ image.alt }}" loading="lazy" draggable="false" />
       </div>
       {% endfor %}

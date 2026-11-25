@@ -34,6 +34,7 @@ import './sections/related-programs/related-programs';
 import './components/infinite-gallery/infinite-gallery';
 import './sections/club-benefits/club-benefits';
 import './sections/club-articles/club-articles';
+import './sections/camp-accommodation/camp-accommodation';
 import Swiper from 'swiper';
 import { Navigation } from 'swiper/modules';
 

@@ -4,6 +4,8 @@ document.querySelectorAll<HTMLElement>('[data-infinite-gallery]').forEach((galle
   if (!track || !group) return;
 
   const mobile = window.matchMedia('(max-width: 600px)');
+  const desktopMarquee = gallery.hasAttribute('data-infinite-gallery-desktop');
+  const isScrollable = () => mobile.matches || desktopMarquee;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let cycle = 0;
   let frame = 0;
@@ -13,8 +15,23 @@ document.querySelectorAll<HTMLElement>('[data-infinite-gallery]').forEach((galle
   let inView = false;
   let pointerId: number | null = null;
   let lastX = 0;
-  let mouseDrag = false;
+  let pointerDrag = false;
+  let viewportWidth = 0;
   const copies: HTMLElement[] = [];
+
+  const addCopies = () => {
+    if (!cycle) return;
+    // Keep enough repeats to fill the viewport past the wrap point on wide screens.
+    const count = Math.ceil(gallery.clientWidth / cycle) + 1;
+    while (copies.length < count) {
+      const copy = group.cloneNode(true) as HTMLElement;
+      copy.setAttribute('aria-hidden', 'true');
+      copy.querySelectorAll('img').forEach((img) => { img.alt = ''; });
+      track.append(copy);
+      copies.push(copy);
+    }
+    while (copies.length > count) copies.pop()?.remove();
+  };
 
   const wrap = () => {
     if (!cycle) return;
@@ -48,41 +65,46 @@ document.querySelectorAll<HTMLElement>('[data-infinite-gallery]').forEach((galle
     lastTime = 0;
     pendingDistance = 0;
     pointerId = null;
-    mouseDrag = false;
+    pointerDrag = false;
     gallery.classList.remove('infinite-gallery--dragging');
-    if (!mobile.matches) {
+    viewportWidth = gallery.clientWidth;
+    if (!isScrollable()) {
       gallery.scrollLeft = 0;
       gallery.removeAttribute('tabindex');
       return;
     }
     gallery.tabIndex = 0;
-    for (let index = 0; index < 2; index++) {
-      const copy = group.cloneNode(true) as HTMLElement;
-      copy.setAttribute('aria-hidden', 'true');
-      copy.querySelectorAll('img').forEach((img) => { img.alt = ''; });
-      track.append(copy);
-      copies.push(copy);
-    }
     cycle = group.getBoundingClientRect().width;
-    const slide = group.firstElementChild?.getBoundingClientRect().width ?? 0;
-    const second = group.children[1] as HTMLElement | undefined;
-    gallery.scrollLeft = cycle + (second?.offsetLeft ?? 0) - group.offsetLeft - (gallery.clientWidth - slide) / 2;
+    addCopies();
+    if (mobile.matches) {
+      const visible = Array.from(group.children)
+        .map((slide) => slide.getBoundingClientRect())
+        .filter((rect) => rect.width)
+        .sort((first, second) => first.left - second.left);
+      const second = visible[1] ?? visible[0];
+      gallery.scrollLeft = second ? cycle + second.left - group.getBoundingClientRect().left - (viewportWidth - second.width) / 2 : cycle;
+    } else {
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const start = parseFloat(getComputedStyle(gallery).getPropertyValue('--infinite-gallery-desktop-start'));
+      gallery.scrollLeft = cycle + (start || 0) * rem;
+    }
+    wrap();
     frame = requestAnimationFrame(tick);
   };
 
   gallery.addEventListener('pointerdown', (event) => {
-    if (!mobile.matches || !event.isPrimary || event.button !== 0) return;
+    if (!isScrollable() || !event.isPrimary || event.button !== 0) return;
     pointerId = event.pointerId;
     lastX = event.clientX;
-    mouseDrag = event.pointerType === 'mouse';
-    if (mouseDrag) {
+    pointerDrag = desktopMarquee || event.pointerType === 'mouse';
+    if (pointerDrag) {
       gallery.setPointerCapture(event.pointerId);
       gallery.classList.add('infinite-gallery--dragging');
-      event.preventDefault();
+      if (event.pointerType === 'mouse') event.preventDefault();
     }
   });
   gallery.addEventListener('pointermove', (event) => {
-    if (pointerId !== event.pointerId || !mouseDrag) return;
+    if (pointerId !== event.pointerId || !pointerDrag) return;
     gallery.scrollLeft += lastX - event.clientX;
     lastX = event.clientX;
     wrap();
@@ -90,7 +112,7 @@ document.querySelectorAll<HTMLElement>('[data-infinite-gallery]').forEach((galle
   const release = (event: PointerEvent) => {
     if (pointerId !== event.pointerId) return;
     pointerId = null;
-    mouseDrag = false;
+    pointerDrag = false;
     resumeAt = performance.now() + 1400;
     gallery.classList.remove('infinite-gallery--dragging');
   };
@@ -100,7 +122,7 @@ document.querySelectorAll<HTMLElement>('[data-infinite-gallery]').forEach((galle
   gallery.addEventListener('scroll', wrap, { passive: true });
   gallery.addEventListener('wheel', () => { resumeAt = performance.now() + 1400; }, { passive: true });
   gallery.addEventListener('keydown', (event) => {
-    if (!mobile.matches || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    if (!isScrollable() || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();
     gallery.scrollLeft += (group.getBoundingClientRect().width / group.children.length) * (event.key === 'ArrowLeft' ? -1 : 1);
     resumeAt = performance.now() + 1400;
@@ -108,12 +130,13 @@ document.querySelectorAll<HTMLElement>('[data-infinite-gallery]').forEach((galle
   });
   new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; }).observe(gallery);
   new ResizeObserver(() => {
-    if (mobile.matches && cycle) {
-      const progress = gallery.scrollLeft / cycle;
-      cycle = group.getBoundingClientRect().width;
-      gallery.scrollLeft = progress * cycle;
-      wrap();
-    }
+    if (!cycle || gallery.clientWidth === viewportWidth) return;
+    viewportWidth = gallery.clientWidth;
+    const progress = gallery.scrollLeft / cycle;
+    cycle = group.getBoundingClientRect().width;
+    addCopies();
+    gallery.scrollLeft = progress * cycle;
+    wrap();
   }).observe(gallery);
   mobile.addEventListener('change', sync);
   sync();

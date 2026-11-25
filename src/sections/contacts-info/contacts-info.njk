@@ -1,4 +1,7 @@
 <section class="contacts-info" aria-label="{{ page.contacts.label }}">
+  {% if page.contacts.title %}
+    <div class="container"><h2 class="contacts-info__title">{{ page.contacts.title }}</h2></div>
+  {% endif %}
   <div class="contacts-info__container container">
     <div class="contacts-info__office">
       <h2 class="contacts-info__label">{{ page.contacts.officeLabel }}</h2>
