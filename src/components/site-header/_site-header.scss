@@ -7,8 +7,11 @@
   --header-account-color: var(--color-text-secondary);
   --header-booking-background: var(--color-text-secondary);
   --header-booking-color: var(--color-text-inverse);
-  --header-booking-arrow-rotation: 90deg;
+  --header-booking-hover-background: var(--button-primary-hover-background);
+  --header-booking-hover-color: var(--color-text-inverse);
+  --header-booking-active-background: var(--button-primary-active-background);
   --header-burger-background: var(--color-surface-soft);
+  --header-burger-color: var(--color-text-secondary);
 }
 
 .site-header--expanded:not(.site-header--overlay) {
@@ -16,6 +19,7 @@
   --header-account-color: var(--color-text-inverse);
   --header-primary-background: transparent;
   --header-burger-background: var(--color-glass-light);
+  --header-burger-color: var(--color-text-inverse);
 
   .site-header__nav-toggle--about[aria-expanded='true'] {
     color: var(--color-text-inverse);
@@ -34,8 +38,6 @@
 
   &--overlay { position: absolute; inset: 0 0 auto; background: transparent; }
   &--banner &__nav-toggle--directions { background: var(--color-surface); color: var(--color-accent); }
-  &--banner &__nav-toggle--directions &__chevron-default { display: none; }
-  &--banner &__nav-toggle--directions &__chevron-active { display: block; }
   [hidden] { display: none !important; }
   a { text-decoration: none; }
   :where(button) { padding: 0; border: 0; font: inherit; color: inherit; cursor: pointer; }
@@ -55,10 +57,7 @@
   &__nav-toggle--about[aria-expanded='true'] { color: var(--color-accent); &::before { background: var(--color-surface); } }
   &__chevron { display: grid; place-items: center; width: 1.4rem; transition: transform .28s ease; }
   &__nav-toggle--directions &__chevron { width: 1.3rem; }
-  &__chevron svg { grid-area: 1 / 1; }
-  &__chevron-active { display: none; }
-  &__nav-toggle[aria-expanded='true'] &__chevron-default { display: none; }
-  &__nav-toggle[aria-expanded='true'] &__chevron-active { display: block; }
+  &__nav-toggle--directions &__chevron svg { width: 1.3rem; height: 1.3rem; }
   &__nav-toggle[aria-expanded='true'] &__chevron { transform: rotate(180deg); }
   &__nav-link:hover { opacity: .75; }
 
@@ -67,10 +66,16 @@
   &__account-actions, &__login { display: flex; align-items: center; gap: .6rem; }
   &__booking { position: relative; width: 20rem; height: 4.8rem; padding: 1rem !important; border-radius: .8rem; background: var(--header-booking-background, var(--color-surface)); color: var(--header-booking-color, var(--color-accent)); font-family: 'Golos Text Variable', sans-serif !important; font-size: 1.4rem !important; font-weight: 600 !important; line-height: normal; letter-spacing: -.028rem; text-align: left; align-self: stretch; }
   &__booking { display: flex; align-items: flex-start; justify-content: flex-start; }
-  &__booking > svg { position: absolute; right: .4rem; bottom: .4rem; transform: rotate(var(--header-booking-arrow-rotation, 0deg)); transition: transform .28s ease; }
-  &__booking[aria-expanded='true'] > svg { transform: rotate(calc(var(--header-booking-arrow-rotation, 0deg) + 180deg)); }
-  &__burger { display: grid; place-items: center; width: 4.8rem; height: 4.8rem; border-radius: .8rem; background: var(--header-burger-background, var(--color-glass-dark)); backdrop-filter: blur(1rem); }
-  &__burger > span { display: contents; }
+  &__booking.button {
+    --button-hover-background: var(--header-booking-hover-background, var(--color-surface));
+    --button-hover-color: var(--header-booking-hover-color, var(--color-accent));
+    --button-hover-border: var(--header-booking-hover-background, var(--color-surface));
+    --button-active-background: var(--header-booking-active-background, var(--button-base-active-background));
+    --button-active-border: var(--header-booking-active-background, var(--button-base-active-background));
+  }
+  &__booking > svg { position: absolute; right: .4rem; bottom: .4rem; transition: transform .28s ease; }
+  &__booking[aria-expanded='true'] > svg { transform: rotate(180deg); }
+  &__burger { display: grid; place-items: center; width: 4.8rem; height: 4.8rem; border-radius: .8rem; background: var(--header-burger-background, var(--color-glass-dark)); color: var(--header-burger-color, var(--color-text-inverse)); backdrop-filter: blur(1rem); }
   &__burger-icon--mobile { display: none; }
   &__burger[aria-expanded='true'] { background: var(--color-glass-light); }
 
@@ -119,8 +124,6 @@
   .site-header__resort-name { font-size: 1rem; font-weight: 500; line-height: 1.2rem; letter-spacing: -.02rem; text-transform: uppercase; }
   .site-header__navigation { gap: 1.2rem; }
   .site-header__nav-toggle--directions { gap: .4rem; padding: 0; background: transparent; color: inherit; line-height: 1.8rem; letter-spacing: -.024rem; }
-  .site-header__nav-toggle--directions .site-header__chevron-default { display: block; }
-  .site-header__nav-toggle--directions .site-header__chevron-active { display: none; }
   .site-header__nav-toggle--directions[aria-expanded='true'] { color: var(--color-text-inverse); }
 }
 
@@ -135,6 +138,7 @@
 
 @media (max-width: 1200px) {
   .site-header:not(.site-header--overlay) { --header-booking-background: var(--color-accent); }
+  .site-header:not(.site-header--overlay):not(.site-header--expanded) { --header-burger-color: var(--color-text-primary); }
   .site-header {
     --header-height: 8rem;
     &__container { width: 100%; max-width: none; }
@@ -146,27 +150,21 @@
     &__navigation, &__actions > &__account { display: none; }
     &__actions { gap: .7rem; }
     &__booking { width: 16.4rem; height: 4rem; padding: .8rem !important; font-size: 1rem !important; letter-spacing: -.02rem; }
-    &__burger { width: 4rem; height: 4rem; background: transparent; backdrop-filter: none; }
+    &__burger { width: 4rem; height: 4rem; border-radius: 1rem; backdrop-filter: blur(2.5rem); }
     &__burger-icon--desktop { display: none; }
     &__burger-icon--mobile { display: block; }
     &__panel--directions, &__panel--about { display: none; }
     &__panel--menu { position: fixed; inset: 0; display: flex; flex-direction: column; gap: 0; width: 100%; height: 100dvh; max-height: none; padding: 2rem 1.2rem; border-radius: 0; overscroll-behavior: none; background: var(--color-surface); color: var(--color-text-primary); }
     &__mobile-top { display: flex; flex: none; align-items: center; justify-content: space-between; }
-    &__close { background: transparent; }
+    &__menu-logo { color: var(--color-text-primary); }
+    &__close { background: transparent; color: var(--header-menu-close-color); }
     &__menu-navigation { display: flex; flex: 1 0 auto; flex-direction: column; justify-content: flex-start; gap: 2rem; margin-top: 8rem; padding-bottom: 4rem; }
     &__accordion { width: 100%; }
     &__accordion-heading { display: block; margin: 0; }
     &__accordion-toggle { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; background: transparent; text-align: left; font-size: 2rem !important; font-weight: 400 !important; line-height: 2.4rem !important; letter-spacing: -.12rem; }
-    &__accordion-icon { display: grid; place-items: center; }
     &__accordion-arrow { transition: transform .3s ease; }
-    &__accordion-icon svg { grid-area: 1 / 1; }
-    &__accordion-muted, &__accordion-secondary { display: none !important; }
     &__menu-navigation--expanded &__accordion-toggle[aria-expanded='false'] { color: var(--color-text-subtle); }
-    &__menu-navigation--expanded &__accordion-toggle[aria-expanded='false'] &__accordion-arrow { display: none; }
-    &__menu-navigation--expanded &__accordion-toggle[aria-expanded='false'] &__accordion-secondary { display: block !important; }
     &__menu-navigation--directions &__accordion-toggle[aria-expanded='false'] { color: var(--color-text-faint); }
-    &__menu-navigation--directions &__accordion-toggle[aria-expanded='false'] &__accordion-secondary { display: none !important; }
-    &__menu-navigation--directions &__accordion-toggle[aria-expanded='false'] &__accordion-muted { display: block !important; }
     &__accordion-toggle[aria-expanded='true'] &__accordion-arrow { transform: rotate(180deg); }
     &__accordion-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s ease, visibility .3s; }
     &__accordion--open &__accordion-panel { grid-template-rows: 1fr; visibility: visible; }

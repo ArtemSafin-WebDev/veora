@@ -1,0 +1,236 @@
+{
+  "title": "Размещение",
+  "description": "Номера «Солнечного городка»: одноместный комфорт, стандарт и комфорт. Фотографии и бронирование.",
+  "activePage": "rooms",
+  "directoryGroup": "rest",
+  "theme": "burgundy",
+  "bodyClass": "page-rooms",
+  "resortHeader": {
+    "name": "Солнечный городок",
+    "homeHref": "/sunny-town.html",
+    "accommodation": {
+      "label": "Размещение",
+      "href": "/sunny-town-rooms.html"
+    },
+    "wellnessLabel": "Оздоровление",
+    "links": [
+      {
+        "label": "Услуги и развлечения",
+        "href": "/resort-services.html"
+      },
+      {
+        "label": "Мероприятия",
+        "href": "/activities.html"
+      }
+    ]
+  },
+  "banner": {
+    "id": "rooms-banner",
+    "title": "Размещение",
+    "variant": "rooms",
+    "image": "/assets/room-catalog/hero.png",
+    "breadcrumbsLabel": "Хлебные крошки",
+    "breadcrumbs": [
+      {
+        "label": "Главная",
+        "href": "/sunny-town.html"
+      },
+      {
+        "label": "Размещение"
+      }
+    ]
+  },
+  "rooms": {
+    "title": "Номера",
+    "bookingLabel": "Забронировать",
+    "detailsLabel": "Подробнее",
+    "previousLabel": "Предыдущая фотография номера",
+    "nextLabel": "Следующая фотография номера",
+    "items": [
+      {
+        "id": "single-comfort",
+        "title": "Одноместный комфорт",
+        "titleLines": [
+          "Одноместный",
+          "комфорт"
+        ],
+        "stats": [
+          "Площадь 16 - 18м2",
+          "Вместимость – 2 человек",
+          "5 номеров"
+        ],
+        "images": [
+          {
+            "src": "/assets/rooms/single-comfort.png",
+            "alt": "Одноместный комфорт: кровать с белым постельным бельём"
+          },
+          {
+            "src": "/assets/rooms/single-comfort.png",
+            "alt": "Одноместный комфорт: кровать с белым постельным бельём"
+          }
+        ],
+        "href": "/room.html",
+        "bookingHref": "mailto:sozvezdie@s.ru?subject=%D0%A1%D0%BE%D0%BB%D0%BD%D0%B5%D1%87%D0%BD%D1%8B%D0%B9%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%BE%D0%BA%3A%20%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BD%D0%BE%D0%BC%D0%B5%D1%80%D0%B0%20%C2%AB%D0%9E%D0%B4%D0%BD%D0%BE%D0%BC%D0%B5%D1%81%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82%C2%BB"
+      },
+      {
+        "id": "standard",
+        "title": "Стандарт",
+        "titleLines": [
+          "Стандарт"
+        ],
+        "stats": [
+          "Площадь 18 - 20 м2",
+          "Вместимость – 3 человека",
+          "175 номеров"
+        ],
+        "images": [
+          {
+            "src": "/assets/rooms/standard.png",
+            "alt": "Номер Стандарт: кровать, диван и панорамные окна"
+          },
+          {
+            "src": "/assets/rooms/standard.png",
+            "alt": "Номер Стандарт: кровать, диван и панорамные окна"
+          }
+        ],
+        "href": "/rooms/standard/",
+        "bookingHref": "mailto:sozvezdie@s.ru?subject=%D0%A1%D0%BE%D0%BB%D0%BD%D0%B5%D1%87%D0%BD%D1%8B%D0%B9%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%BE%D0%BA%3A%20%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BD%D0%BE%D0%BC%D0%B5%D1%80%D0%B0%20%C2%AB%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%C2%BB"
+      },
+      {
+        "id": "comfort",
+        "title": "Комфорт",
+        "titleLines": [
+          "Комфорт"
+        ],
+        "stats": [
+          "Площадь 27 - 36 м2",
+          "Вместимость – 4 человека",
+          "6 номеров"
+        ],
+        "images": [
+          {
+            "src": "/assets/rooms/comfort.png",
+            "alt": "Номер Комфорт: просторная спальня с балконом"
+          },
+          {
+            "src": "/assets/rooms/comfort.png",
+            "alt": "Номер Комфорт: просторная спальня с балконом"
+          }
+        ],
+        "href": "/rooms/comfort/",
+        "bookingHref": "mailto:sozvezdie@s.ru?subject=%D0%A1%D0%BE%D0%BB%D0%BD%D0%B5%D1%87%D0%BD%D1%8B%D0%B9%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%BE%D0%BA%3A%20%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BD%D0%BE%D0%BC%D0%B5%D1%80%D0%B0%20%C2%AB%D0%9A%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82%C2%BB"
+      }
+    ],
+    "label": "Номера «Солнечного городка»",
+    "cardVariant": "catalog",
+    "mobileGalleryControls": true
+  },
+  "footer": {
+    "variant": "resort",
+    "homeHref": "/sunny-town.html",
+    "copyrightYear": 2025,
+    "creditImage": "/assets/footer/creative-team-resort.svg",
+    "bookingLabel": "забронировать",
+    "mobileMark": "footer-brand-mark-mobile-resort",
+    "mobileWordmark": "footer-wordmark-mobile-resort",
+    "navigation": [
+      {
+        "title": "Размещение",
+        "links": [
+          {
+            "href": "/sunny-town-rooms.html#room-single-comfort",
+            "label": "Одноместный комфорт"
+          },
+          {
+            "href": "/sunny-town-rooms.html#room-standard",
+            "label": "Стандарт"
+          },
+          {
+            "href": "/sunny-town-rooms.html#room-comfort",
+            "label": "Комфорт"
+          }
+        ]
+      },
+      {
+        "title": "Оздоровление",
+        "links": [
+          {
+            "href": "/programs.html",
+            "label": "Готовые комплексы услуг/программы"
+          },
+          {
+            "href": "/additional-services.html",
+            "label": "Дополнительные услуги"
+          },
+          {
+            "href": "/cosmetology.html",
+            "label": "Косметология"
+          },
+          {
+            "href": "/spa.html",
+            "label": "СПА"
+          },
+          {
+            "href": "/medicine.html",
+            "label": "Медицина"
+          },
+          {
+            "href": "/prices.html",
+            "label": "Цены на услуги"
+          },
+          {
+            "href": "/wellness-club.html",
+            "label": "Wellness клуб"
+          },
+          {
+            "href": "/wellness.html",
+            "label": "Карта здоровья"
+          }
+        ]
+      },
+      {
+        "title": "Дополнительно",
+        "links": [
+          {
+            "href": "/vouchers.html",
+            "label": "Путевки"
+          },
+          {
+            "href": "/resort-offers.html",
+            "label": "Специальные предложения"
+          },
+          {
+            "href": "/resort-services.html",
+            "label": "Услуги и развлечения"
+          },
+          {
+            "href": "/afisha.html",
+            "label": "Афиша"
+          },
+          {
+            "href": "/resort-gallery.html",
+            "label": "Галерея"
+          },
+          {
+            "href": "/activities.html",
+            "label": "Мероприятия"
+          },
+          {
+            "href": "/sunny-town-dining.html",
+            "label": "Питание"
+          },
+          {
+            "href": "/resort-legal.html",
+            "label": "Правовая информация"
+          },
+          {
+            "href": "/resort-contacts.html",
+            "label": "Контакты"
+          }
+        ]
+      }
+    ],
+    "compactNavigation": true,
+    "mobileBookingLabel": "Забронировать"
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "title": "Питание",
+  "description": "Питание в «Солнечном городке»: шведский стол, детское меню, бары и рестораны, праздничные комплименты и ланч-боксы.",
+  "activePage": "dining",
+  "directoryGroup": "rest",
+  "theme": "burgundy",
+  "bodyClass": "page-dining",
+  "resortHeader": {
+    "name": "Солнечный городок",
+    "homeHref": "/sunny-town.html",
+    "accommodation": {
+      "label": "Размещение",
+      "href": "/sunny-town-rooms.html"
+    },
+    "wellnessLabel": "Оздоровление",
+    "links": [
+      {
+        "label": "Услуги и развлечения",
+        "href": "/resort-services.html"
+      },
+      {
+        "label": "Мероприятия",
+        "href": "/activities.html"
+      }
+    ]
+  },
+  "footer": {
+    "variant": "resort",
+    "homeHref": "/sunny-town.html",
+    "copyrightYear": 2025,
+    "creditImage": "/assets/footer/creative-team-resort.svg",
+    "bookingLabel": "забронировать",
+    "mobileMark": "footer-brand-mark-mobile-resort",
+    "mobileWordmark": "footer-wordmark-mobile-resort",
+    "navigation": [
+      {
+        "title": "Размещение",
+        "links": [
+          {
+            "href": "/sunny-town-rooms.html#room-single-comfort",
+            "label": "Одноместный комфорт"
+          },
+          {
+            "href": "/sunny-town-rooms.html#room-standard",
+            "label": "Стандарт"
+          },
+          {
+            "href": "/sunny-town-rooms.html#room-comfort",
+            "label": "Комфорт"
+          }
+        ]
+      },
+      {
+        "title": "Оздоровление",
+        "links": [
+          {
+            "href": "/programs.html",
+            "label": "Готовые комплексы услуг/программы"
+          },
+          {
+            "href": "/additional-services.html",
+            "label": "Дополнительные услуги"
+          },
+          {
+            "href": "/cosmetology.html",
+            "label": "Косметология"
+          },
+          {
+            "href": "/spa.html",
+            "label": "СПА"
+          },
+          {
+            "href": "/medicine.html",
+            "label": "Медицина"
+          },
+          {
+            "href": "/prices.html",
+            "label": "Цены на услуги"
+          },
+          {
+            "href": "/wellness-club.html",
+            "label": "Wellness клуб"
+          },
+          {
+            "href": "/wellness.html",
+            "label": "Карта здоровья"
+          }
+        ]
+      },
+      {
+        "title": "Дополнительно",
+        "links": [
+          {
+            "href": "/vouchers.html",
+            "label": "Путевки"
+          },
+          {
+            "href": "/resort-offers.html",
+            "label": "Специальные предложения"
+          },
+          {
+            "href": "/resort-services.html",
+            "label": "Услуги и развлечения"
+          },
+          {
+            "href": "/afisha.html",
+            "label": "Афиша"
+          },
+          {
+            "href": "/resort-gallery.html",
+            "label": "Галерея"
+          },
+          {
+            "href": "/activities.html",
+            "label": "Мероприятия"
+          },
+          {
+            "href": "/sunny-town-dining.html",
+            "label": "Питание"
+          },
+          {
+            "href": "/resort-legal.html",
+            "label": "Правовая информация"
+          },
+          {
+            "href": "/resort-contacts.html",
+            "label": "Контакты"
+          }
+        ]
+      }
+    ],
+    "compactNavigation": true,
+    "mobileBookingLabel": "Забронировать"
+  },
+  "banner": {
+    "id": "dining-banner",
+    "title": "Питание",
+    "variant": "dining",
+    "image": "/assets/dining/restaurant.png",
+    "imageAlt": "Светлый зал ресторана «Крыша» с панорамными окнами",
+    "breadcrumbsLabel": "Хлебные крошки",
+    "breadcrumbs": [
+      {
+        "label": "Главная",
+        "href": "/sunny-town.html"
+      },
+      {
+        "label": "Питание"
+      }
+    ]
+  },
+  "diningMenus": {
+    "label": "Питание в «Солнечном городке»",
+    "previousLabel": "Предыдущая фотография питания",
+    "nextLabel": "Следующая фотография питания",
+    "items": [
+      {
+        "id": "buffet",
+        "title": "Питание по путевкам",
+        "description": "Сбалансированное 3-х разовое питание по системе «Шведский стол» предлагает блюда как для гостей на диете и вегетарианцев,<br>так и для любителей сытно поесть.",
+        "note": "Полноценный шведский стол с салат-баром, холодными закусками, мясными, рыбными<br>и овощными горячими блюдами.",
+        "document": {
+          "label": "Скачать меню",
+          "href": null
+        },
+        "images": [
+          {
+            "src": "/assets/dining/buffet.png",
+            "alt": "Завтрак со свежими фруктами, выпечкой и кофе"
+          },
+          {
+            "src": "/assets/dining/buffet.png",
+            "alt": "Завтрак со свежими фруктами, выпечкой и кофе"
+          }
+        ]
+      },
+      {
+        "id": "children",
+        "title": "Детское питание",
+        "description": "Забота о маленьких гостях: меню шведского стола полностью адаптировано для детского рациона, а залы оборудованы специальными детскими стульчиками",
+        "note": "Полноценный шведский стол с салат-баром, холодными закусками, мясными, рыбными<br>и овощными горячими блюдами.",
+        "document": {
+          "label": "Скачать меню",
+          "href": null
+        },
+        "images": [
+          {
+            "src": "/assets/dining/children.png",
+            "alt": "Сбалансированный детский обед с фруктами, овощами и выпечкой"
+          },
+          {
+            "src": "/assets/dining/children.png",
+            "alt": "Сбалансированный детский обед с фруктами, овощами и выпечкой"
+          }
+        ]
+      }
+    ],
+    "variant": "sea"
+  },
+  "diningVenues": {
+    "titleLines": [
+      "Бары",
+      "и рестораны"
+    ],
+    "brandMark": "services-brand-mark-resort",
+    "mobileBrandMark": "services-brand-mark-mobile-resort",
+    "items": [
+      {
+        "title": "Бар в бильярдной",
+        "image": "/assets/dining/billiard-bar.png",
+        "imageAlt": "Вечерняя терраса с видом на горы и море",
+        "description": "Находится на смотровой площадке девятого этажа основного корпуса\nдля красивых и романтичных вечеров.",
+        "documents": [
+          {
+            "label": "Скачать меню",
+            "href": null
+          },
+          {
+            "label": "Барная карта",
+            "href": null
+          }
+        ]
+      },
+      {
+        "title": "Ресторан а-ля карт «Крыша»",
+        "image": "/assets/dining/restaurant.png",
+        "imageAlt": "Ресторан «Крыша»: панорамные окна, столики и мягкие кресла",
+        "description": "Находится на смотровой площадке девятого этажа основного корпуса\nдля красивых и романтичных вечеров.",
+        "documents": [
+          {
+            "label": "Скачать меню",
+            "href": null
+          },
+          {
+            "label": "Барная карта",
+            "href": null
+          }
+        ]
+      },
+      {
+        "title": "Лобби-бар «Атриум»",
+        "image": "/assets/dining/lobby-bar.png",
+        "imageAlt": "Коктейль в бокале с кубиками льда и цитрусовой цедрой",
+        "description": "Находится на смотровой площадке девятого этажа основного корпуса\nдля красивых и романтичных вечеров.",
+        "documents": [
+          {
+            "label": "Скачать меню",
+            "href": null
+          },
+          {
+            "label": "Барная карта",
+            "href": null
+          }
+        ]
+      }
+    ]
+  },
+  "diningExtras": {
+    "title": "Дополнительный сервис",
+    "description": "Поздравление именинников и ланч-бокс для тех, кто проводит день вне курорта.",
+    "previousLabel": "Предыдущий дополнительный сервис",
+    "nextLabel": "Следующий дополнительный сервис",
+    "items": [
+      {
+        "title": "Для именинников",
+        "image": "/assets/dining/birthday.png",
+        "imageAlt": "Праздничный десерт с поздравлением Happy Birthday на фоне заката",
+        "description": "включает традиционный праздничный комплимент от здравницы\nв день рождения — фирменный десерт «Медовик»."
+      },
+      {
+        "title": "Ланч бокс",
+        "image": "/assets/dining/lunch-box.png",
+        "imageAlt": "Ланч-бокс с овощами, фруктами и готовым обедом",
+        "description": "если гость пропускает прием пищи из-за экскурсии или раннего отъезда. Включает питьевую воду, фруктовый сок, свежее яблоко, несладкие булочки, порционный плавленый сыр, паштет, печенье и комплект одноразовых приборов."
+      }
+    ],
+    "variant": "pair"
+  }
+}

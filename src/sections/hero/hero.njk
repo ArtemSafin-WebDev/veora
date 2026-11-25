@@ -18,12 +18,14 @@
         {% from "components/breadcrumbs/breadcrumbs.njk" import breadcrumbs %}
         <div class="hero__breadcrumbs">{{ breadcrumbs(page.hero.breadcrumbs, page.hero.breadcrumbsLabel) }}</div>
       {% endif %}
-      <h1 class="hero__title" id="hero-title">{% if page.hero.titleLines %}{% for line in page.hero.titleLines %}<span class="hero__title-line">{{ line }}</span>{% if not loop.last %} {% endif %}{% endfor %}{% else %}{{ page.hero.title }}{% endif %}</h1>
-      {% if page.hero.features %}
-        <ul class="hero__features">
-          {% for feature in page.hero.features %}<li>{{ feature }}</li>{% endfor %}
-        </ul>
-      {% endif %}
+      <div class="hero__heading">
+        <h1 class="hero__title" id="hero-title">{% if page.hero.titleLines %}{% for line in page.hero.titleLines %}<span class="hero__title-line">{{ line }}</span>{% if not loop.last %} {% endif %}{% endfor %}{% else %}{{ page.hero.title }}{% endif %}</h1>
+        {% if page.hero.features %}
+          <ul class="hero__features">
+            {% for feature in page.hero.features %}<li>{{ feature }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+      </div>
       {% from "components/booking-search/booking-search.njk" import bookingSearch %}
       {% if page.hero.booking %}{{ bookingSearch(page.hero.booking, site.footer.booking) }}{% endif %}
     </div>

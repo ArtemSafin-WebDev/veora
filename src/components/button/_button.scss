@@ -38,6 +38,12 @@
     color: var(--button-active-color);
   }
 
+  &:where(.button--light, .button--dark, .button--muted, .button--gallery) {
+    --button-hover-background: var(--button-outline-hover-background, var(--button-neutral-hover-background));
+    --button-hover-color: var(--button-outline-hover-color, var(--color-accent));
+    --button-hover-border: var(--button-outline-hover-background, var(--color-border));
+  }
+
   &--dark {
     color: var(--button-inverse-color);
   }

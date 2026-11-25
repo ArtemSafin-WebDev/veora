@@ -9,6 +9,19 @@
   &__slide { width: 53rem; }
 }
 
+@media (min-width: 601px) {
+  .dining-extras--pair {
+    margin-bottom: 8rem;
+
+    .dining-extras__header { margin-bottom: 4.2rem; }
+    .dining-extras__heading { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 2rem; max-width: none; }
+    .dining-extras__title { margin-bottom: 0; }
+    .dining-extras__description { text-align: right; }
+    .dining-extras__arrows { display: none; }
+    .dining-extras__slide { width: calc((100% - 1rem) / 2); }
+  }
+}
+
 @media (max-width: 600px) {
   .dining-extras {
     margin-bottom: 8rem;

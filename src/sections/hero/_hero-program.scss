@@ -3,7 +3,6 @@
 
   &::before, &::after { display: none; }
   .hero__visual { clip-path: none; }
-  .hero__lead { display: flex; flex-direction: column; justify-content: flex-end; padding-top: 0; padding-bottom: 28.3rem; }
   .hero__breadcrumbs { position: absolute; top: 11.2rem; right: 4rem; left: 4rem; }
   .hero__title { width: 100%; }
   .hero__details { padding-bottom: 0; }
@@ -24,12 +23,11 @@
       background: url('/assets/program/hero-shade-mobile.svg') center / 100% 100% no-repeat;
       transform: rotate(180deg);
     }
-    .hero__lead { padding-top: 0; padding-bottom: 27.9rem; }
+    .hero__lead { gap: 3rem; }
     .hero__breadcrumbs { top: 9.2rem; right: 1.2rem; left: 1.2rem; overflow: hidden; }
     .breadcrumbs__list { flex-wrap: nowrap; justify-content: flex-end; width: max-content; min-width: 100%; }
     .hero__mark { background: var(--color-text-secondary); }
     .hero__description { margin-top: 4rem; }
     .hero__text { margin-top: 2rem; }
-    .booking-search { bottom: 8.9rem; }
   }
 }

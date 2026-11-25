@@ -1,6 +1,6 @@
 {% from "components/button/button.njk" import button %}
 {% from "components/slider-arrows/slider-arrows.njk" import sliderArrows %}
-<article class="room-card{% if page.rooms.cardVariant %} room-card--{{ page.rooms.cardVariant }}{% endif %}" aria-labelledby="room-{{ room.id }}-title">
+<article class="room-card{% if page.rooms.cardVariant %} room-card--{{ page.rooms.cardVariant }}{% endif %}" id="room-{{ room.id }}" aria-labelledby="room-{{ room.id }}-title">
   <div class="room-card__content">
     <div class="room-card__description">
       <h3 class="room-card__title" id="room-{{ room.id }}-title">{% for line in room.titleLines %}{{ line }}{% if not loop.last %}<br />{% endif %}{% endfor %}</h3>

@@ -53,7 +53,7 @@
       {
         "title": "Территория отдыха",
         "links": [
-          { "href": "/territory/rest/sunny-town/", "label": "Солнечный городок" },
+          { "href": "/sunny-town.html", "label": "Солнечный городок" },
           { "href": "/territory/rest/polyus/", "label": "Полюс" }
         ]
       },
@@ -136,31 +136,16 @@
       "href": "/personal/"
     },
     "assets": {
-      "logoLight": "header-logo-light",
-      "logoDark": "header-logo-dark",
+      "logo": "header-logo",
       "logoMobile": "header-logo-mobile",
-      "logoSurface": "header-logo-surface",
-      "logoMobileSurface": "header-logo-mobile-surface",
-      "chevronSurface": "header-chevron-surface",
-      "chevronDirectionsSurface": "header-chevron-directions-surface",
-      "searchSurface": "header-search-surface",
-      "userSurface": "header-user-surface",
-      "burgerSurface": "header-burger-surface",
-      "bookingArrowSurface": "header-booking-arrow-surface",
-      "burgerMobileSurface": "header-burger-mobile-surface",
-      "chevronGreen": "header-chevron-green",
-      "chevronLight": "header-chevron-light",
-      "searchLight": "header-search-light",
-      "userLight": "header-user-light",
+      "chevron": "header-chevron",
+      "search": "header-search",
+      "user": "header-user",
       "bookingArrow": "header-booking-arrow",
       "burger": "header-burger",
       "burgerMobile": "header-burger-mobile",
       "closeMobile": "header-close-mobile",
-      "searchDark": "header-search-dark",
-      "userDark": "header-user-dark",
-      "chevronMobile": "header-chevron-mobile",
-      "chevronMuted": "header-chevron-muted",
-      "chevronSecondary": "header-chevron-secondary"
+      "chevronMobile": "header-chevron-mobile"
     }
   }
 }

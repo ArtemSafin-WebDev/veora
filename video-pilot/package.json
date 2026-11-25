@@ -1,0 +1,27 @@
+{
+  "name": "svoi-i-chuzhie-pilot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "styles": "sass --no-source-map src/components/film/film.scss src/components/film/film.css && sass --no-source-map src/components/group-field/group-field.scss src/components/group-field/group-field.css && sass --no-source-map src/components/caption/caption.scss src/components/caption/caption.css",
+    "studio": "npm run styles && remotion studio src/index.tsx",
+    "preview": "npm run styles && remotion render src/index.tsx Preview20 out/svoi-i-chuzhie-preview-20s.mp4 --codec=h264 --crf=17 --pixel-format=yuv420p --concurrency=2 --browser-executable='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'",
+    "render": "npm run styles && remotion render src/index.tsx Pilot180 out/svoi-i-chuzhie-pilot-3min.mp4 --codec=h264 --crf=17 --pixel-format=yuv420p --concurrency=2 --browser-executable='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.543",
+    "@remotion/media": "4.0.543",
+    "@remotion/fonts": "4.0.543",
+    "@fontsource-variable/literata": "5.2.8",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.543"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3",
+    "sass": "1.94.2"
+  }
+}

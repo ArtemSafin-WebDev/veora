@@ -21,6 +21,18 @@ body.page-dining {
   &__slider, &__slide { height: 100%; }
   &__image { display: block; width: 100%; height: 100%; object-fit: cover; }
   &__arrows { position: absolute; z-index: 1; right: 2rem; bottom: 2rem; }
+
+  &--sea {
+    --color-text-primary: var(--theme-800);
+    --color-text-muted: var(--theme-500);
+    --color-accent: var(--theme-600);
+    --button-primary-hover-background: var(--theme-500);
+    --button-primary-active-background: var(--theme-100);
+    --button-primary-active-color: var(--theme-400);
+    --slider-arrow-disabled-color: var(--theme-200);
+  }
+
+  &--sea &__title { border-bottom: 1px dashed rgb(0 0 0 / 25%); }
 }
 
 @media (max-width: 600px) {

@@ -1,6 +1,6 @@
 {% from "components/menu-link/menu-link.njk" import menuLink %}
 {% from "components/slider-arrows/slider-arrows.njk" import sliderArrows %}
-<section class="dining-menus container" aria-label="{{ page.diningMenus.label }}">
+<section class="dining-menus{% if page.diningMenus.variant %} dining-menus--{{ page.diningMenus.variant }}{% endif %} container" aria-label="{{ page.diningMenus.label }}">
   {% for menu in page.diningMenus.items %}
   <article class="dining-menus__item" aria-labelledby="dining-menu-{{ menu.id }}">
     <div class="dining-menus__content">

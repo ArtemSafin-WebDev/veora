@@ -1,0 +1,100 @@
+:root {
+  font-size: 10px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  outline: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: "Golos", sans-serif;
+}
+
+body.theme-beige {
+  background: #f1eadc;
+}
+
+.film {
+  background: #f1eadc;
+}
+.film__scene {
+  color: #233442;
+  background: #f1eadc;
+}
+.film__scene--navy {
+  color: #f1eadc;
+  background: #152735;
+}
+.film__header {
+  position: absolute;
+  inset: 6.5rem 8rem auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 2rem;
+  letter-spacing: 0.24rem;
+}
+.film__brand {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+}
+.film__brand i {
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: #cd6745;
+}
+.film__copy {
+  position: absolute;
+  top: 22.5rem;
+  left: 9rem;
+  width: 94rem;
+}
+.film__eyebrow {
+  font-size: 2rem;
+  line-height: 1.5;
+  letter-spacing: 0.2rem;
+  color: #cd6745;
+  max-width: 87rem;
+}
+.film__title {
+  font-family: "Literata", Georgia, serif;
+  font-weight: 440;
+  font-size: 8.2rem;
+  line-height: 1.15;
+  letter-spacing: -0.28rem;
+  white-space: pre-line;
+  margin: 3.6rem 0 0;
+}
+.film__title--opening {
+  font-size: 12.2rem;
+  line-height: 1.03;
+  letter-spacing: -0.55rem;
+  margin-top: 3rem;
+}
+.film__title--ending {
+  font-size: 7.7rem;
+}
+.film__deck {
+  font-size: 2.8rem;
+  line-height: 1.5;
+  opacity: 0.72;
+  margin: 4rem 0 0;
+}
+.film__footer {
+  position: absolute;
+  bottom: 4.4rem;
+  left: 8rem;
+  right: 8rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.8rem;
+  letter-spacing: 0.24rem;
+  opacity: 0.58;
+}
+.film__scene--navy .caption {
+  background: #203a4d;
+}

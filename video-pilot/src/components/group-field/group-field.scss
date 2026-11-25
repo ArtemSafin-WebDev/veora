@@ -1,0 +1,10 @@
+.group-field {
+  position: absolute;
+  top: 19rem;
+  right: 8rem;
+  width: 82rem;
+  height: 65.6rem;
+  &__canvas {width: 100%; height: 100%; overflow: visible;}
+  &__label {font: 500 2.4rem 'Golos',sans-serif; letter-spacing: .45rem;}
+  &__note {font: 400 2.2rem 'Golos',sans-serif; opacity: .66;}
+}

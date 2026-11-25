@@ -45,8 +45,7 @@
         "label": "Мероприятия",
         "href": "/activities.html"
       }
-    ],
-    "logo": "header-logo-mobile-surface"
+    ]
   },
   "footer": {
     "variant": "resort",

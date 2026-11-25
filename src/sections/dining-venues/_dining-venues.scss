@@ -14,6 +14,8 @@
   &__carousel { position: relative; }
   &__slider { overflow: visible; }
   &__slide { width: 71rem; }
+
+  .theme-burgundy &__rule { background: var(--color-accent); }
 }
 
 @media (max-width: 600px) {

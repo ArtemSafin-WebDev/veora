@@ -1,0 +1,20 @@
+.caption {
+  position: absolute;
+  left: 26rem;
+  right: 26rem;
+  top: 86.4rem;
+  min-height: 11.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.4rem 4rem;
+  background: #152735;
+  border-radius: 1.2rem;
+}
+.caption__text {
+  font: 400 3.8rem/1.32 "Golos", sans-serif;
+  color: #fffaf1;
+  text-align: center;
+  max-width: 125rem;
+  text-wrap: balance;
+}

@@ -2,7 +2,8 @@
 // resolve again when its palette changes. Components consume roles, not hex values.
 :root,
 body.theme-beige,
-body.theme-dark-blue {
+body.theme-dark-blue,
+body.theme-burgundy {
   --theme-50: #fefefc;
   --theme-100: #eff0ef;
   --theme-200: #dee1df;
@@ -82,7 +83,7 @@ body.theme-dark-blue {
   --header-menu-close-background: var(--color-glass-dark);
   --header-menu-close-color: var(--color-black);
 
-  // Overlays stay neutral over photographs in both themes.
+  // Overlays stay neutral over photographs.
   --color-overlay-media: rgb(0 0 0 / 40%);
   --color-overlay-media-inverse: rgb(255 255 255 / 40%);
   --color-hero-resort-shade: rgb(0 0 0 / 50%);
@@ -137,9 +138,8 @@ body.theme-dark-blue {
   --vouchers-page-background: var(--theme-50);
 }
 
-// Figma: territory/sea, homepage of the health resort (2114:1182).
-// The theme name describes the blue palette; its page canvas is light.
-body.theme-dark-blue {
+body.theme-dark-blue,
+.dining-menus--sea {
   --theme-50: #e9ecf0;
   --theme-100: #d4dae1;
   --theme-200: #b6c0cc;
@@ -149,8 +149,40 @@ body.theme-dark-blue {
   --theme-600: #3f4d72;
   --theme-700: #364262;
   --theme-800: #2d3752;
+}
+
+// Figma: territory/sea, homepage of the health resort (2114:1182).
+// The theme name describes the blue palette; its page canvas is light.
+body.theme-dark-blue {
+  --color-booking-guest-caption: var(--theme-200);
+  --services-tab-active-color-mobile: #7f8a80;
+  --services-resort-decoration: url('/assets/services/glow-resort-left.svg'), url('/assets/services/glow-resort-right.svg');
+  --vouchers-page-background: #f1f3f5;
+}
+
+// Figma: territory/rest, homepage of the health resort (2114:1466).
+body.theme-burgundy {
+  --theme-50: #ebe5e6;
+  --theme-100: #d7cbcc;
+  --theme-200: #bfa9ac;
+  --theme-300: #a18487;
+  --theme-400: #835d61;
+  --theme-500: #73484d;
+  --theme-600: #623338;
+  --theme-700: #542c30;
+  --theme-800: #472528;
+  --hero-resort-mark-color: var(--color-accent);
+  --services-tab-active-color-mobile: var(--color-accent);
+  --services-resort-decoration: url('/assets/services/glow-rest-left.svg'), url('/assets/services/glow-rest-right.svg');
+  --color-booking-guest-caption: var(--theme-300);
+}
+
+body.theme-dark-blue,
+body.theme-burgundy {
   --button-primary-active-background: var(--theme-100);
   --button-neutral-hover-background: var(--theme-50);
+  --button-outline-hover-background: var(--color-accent);
+  --button-outline-hover-color: var(--color-text-inverse);
   --button-base-active-background: var(--theme-100);
 
   --color-surface-strong: var(--theme-600);
@@ -172,7 +204,6 @@ body.theme-dark-blue {
   --color-text-body-muted: var(--theme-500);
   --color-link-accent: var(--theme-600);
   --color-border-body: var(--theme-100);
-  --color-booking-guest-caption: var(--theme-200);
   --color-booking-caption-mobile: var(--theme-400);
   --color-range-background: var(--theme-50);
   --color-range-hover: var(--theme-100);
@@ -209,14 +240,11 @@ body.theme-dark-blue {
   --services-tab-color: var(--color-text-inverse);
   --services-tab-active-background: var(--color-surface);
   --services-tab-active-color: var(--color-accent);
-  --services-tab-active-color-mobile: #7f8a80;
   --services-mark-mobile-background: #fefefc;
-  --services-resort-decoration: url('/assets/services/glow-resort-left.svg'), url('/assets/services/glow-resort-right.svg');
   --service-badge-color: var(--color-accent);
   --special-offers-background: var(--color-page-background);
   --special-offers-color: var(--color-text-primary);
   --special-offers-backdrop-display: block;
   --search-page-background: var(--color-page-background);
   --faq-page-background: var(--color-page-background);
-  --vouchers-page-background: #f1f3f5;
 }

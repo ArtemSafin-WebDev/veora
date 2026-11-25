@@ -1,4 +1,6 @@
 .menu-link {
+  .dining-menus--sea & { border-width: 0; }
+
   &--inline {
     display: inline-flex;
     align-items: center;

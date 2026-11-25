@@ -1,4 +1,6 @@
 .hero {
+  --hero-content-bottom: 71.8rem;
+
   overflow: hidden;
   // Decorative texture behind the section details.
   background: url('/assets/hero/texture.webp') center 72.5rem / 148.2rem 98.8rem no-repeat;
@@ -47,12 +49,16 @@
   }
 
   &__lead {
+    position: relative;
     z-index: 1;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 42.2rem;
+    align-self: start;
     align-items: end;
     gap: 2rem;
-    padding-bottom: 29rem;
+    min-height: min(var(--hero-content-bottom), calc(100vh - 2.4rem));
+    min-height: min(var(--hero-content-bottom), calc(100svh - 2.4rem));
+    padding-top: 9.2rem;
     color: var(--color-text-inverse);
   }
 
@@ -161,6 +167,8 @@
 
 @media (max-width: 600px) {
   .hero {
+    --hero-content-bottom: 71.1rem;
+
     background-position: center 77.7rem;
     background-size: 53rem 35.4rem;
     &__stage { min-height: 80rem; }
@@ -181,7 +189,6 @@
       align-items: stretch;
       justify-content: flex-end;
       gap: 2.1rem;
-      padding-bottom: 8.9rem;
     }
 
     &__title {
@@ -277,12 +284,11 @@
   .hero__visual::after { display: none; }
 
   .hero__lead {
-    position: relative;
-    display: block;
     min-width: 0;
     padding-top: 15.4rem;
-    padding-bottom: 0;
   }
+
+  .hero__heading:has(.hero__features) { align-self: start; }
 
   .hero__title {
     width: 85.4rem;
@@ -303,10 +309,11 @@
     letter-spacing: -.032rem;
   }
 
-  .booking-search { position: absolute; right: 4rem; bottom: 29rem; }
   .hero__details { padding-bottom: 17.8rem; }
   .hero__mark { background: var(--hero-mark-background); }
   .hero__description { margin-top: 2.8rem; }
+
+  .hero__action { margin-top: 2.8rem; }
 
   .hero__text {
     width: 66.6rem;
@@ -341,6 +348,34 @@
   }
 }
 
+@media (min-width: 601px) and (max-height: 720px) {
+  .hero--resort {
+    .hero__lead:has(.hero__features) { padding-top: 13.2rem; }
+    .hero__features { margin-top: 1.2rem; }
+  }
+}
+
+@media (min-width: 601px) and (max-width: 1200px) {
+  .hero--resort {
+    .hero__lead:has(.hero__features) { align-content: space-between; }
+
+    @media (max-height: 720px) {
+      .hero__lead:has(.hero__features) {
+        grid-template-columns: minmax(0, 1fr) 42.2rem;
+        grid-template-rows: auto 1fr;
+        align-content: normal;
+        gap: 1.2rem 1.6rem;
+        padding-inline: 2rem;
+      }
+
+      .hero__heading:has(.hero__features) { display: contents; }
+      .hero__heading:has(.hero__features) .hero__title { grid-column: 1 / -1; }
+      .hero__title-line { display: inline; }
+      .hero__features { align-self: start; margin-top: 0; }
+    }
+  }
+}
+
 @media (max-width: 600px) {
   .hero--resort {
     &::before { background-position: center 77.7rem; background-size: 53rem 35.4rem; }
@@ -351,17 +386,29 @@
     }
 
     .hero__lead { padding-top: 14.6rem; }
+    .hero__heading:has(.hero__features) { align-self: stretch; }
+    .hero__heading:has(.hero__features) + .booking-search { margin-top: auto; }
     .hero__title { font-size: 4rem; line-height: 4rem; letter-spacing: -.24rem; }
     .hero__features { display: none; }
-    .booking-search { right: 1.2rem; bottom: 8.9rem; width: calc(100% - 2.4rem); }
     .hero__back-link { left: 1.2rem; }
     .hero__details { padding-bottom: 4.8rem; }
     .hero__description { margin-top: 4rem; }
     .hero__text { font-size: 1.4rem; line-height: 1.8rem; letter-spacing: -.014rem; }
+
+    @media (max-height: 600px) {
+      .hero__lead:has(.hero__features) { gap: .8rem; padding-top: 11.8rem; }
+      .hero__back-link { top: 8rem; }
+      .hero__title-line { display: inline; }
+    }
   }
 }
 
 .hero--room {
+  @media (min-width: 601px) {
+    .hero__lead { align-content: stretch; }
+    .hero__heading { align-self: start; }
+  }
+
   .hero__back-link { display: none; }
   .hero__visual::after { display: block; background: linear-gradient(180deg, transparent 19.8%, var(--color-overlay-backdrop)), var(--color-glass-dark); }
   .hero__lead { padding-top: 16.4rem; }
@@ -382,7 +429,6 @@
 
 @media (max-width: 600px) {
   .hero--room {
-    .hero__lead { display: flex; justify-content: flex-end; padding-top: 14.6rem; padding-bottom: 27rem; }
     .hero__breadcrumbs { display: none; }
     .hero__details { padding-bottom: 9.8rem; }
     .hero__specifications { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.6rem; width: calc(100% - 2.4rem); margin-top: 4rem; }

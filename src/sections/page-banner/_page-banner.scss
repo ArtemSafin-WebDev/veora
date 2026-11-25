@@ -23,6 +23,11 @@
   &--contacts { margin-bottom: 5rem; }
   &--rooms { margin-bottom: 5rem; }
   &--dining { margin-bottom: 5rem; }
+  .theme-burgundy &--dining {
+    .breadcrumbs { color: var(--color-text-faint); }
+    .breadcrumbs__link { color: var(--color-accent); }
+    .breadcrumbs__current, .breadcrumbs__item + .breadcrumbs__item::before { opacity: 1; }
+  }
   &--vouchers { margin-bottom: 4rem; }
 }
 @media (max-width: 600px) {
