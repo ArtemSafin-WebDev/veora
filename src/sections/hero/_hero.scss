@@ -1,5 +1,6 @@
 .hero {
   --hero-content-bottom: 71.8rem;
+  --hero-stage-height: 100.8rem;
 
   overflow: hidden;
   // Decorative texture behind the section details.
@@ -8,7 +9,7 @@
   &__stage {
     display: grid;
     width: 100%;
-    min-height: 100.8rem;
+    min-height: var(--hero-stage-height);
   }
 
   &__visual,
@@ -42,11 +43,22 @@
     object-fit: cover;
   }
 
-  &--wellness &__image,
-  &--program &__image {
-    // These photos include the transparent bottom arc; keep it inside the stage.
-    object-position: center bottom;
+  &--wellness,
+  &--program,
+  &--camp {
+    // Match the arc of the existing exports when cover scales them to fill the stage.
+    --hero-arc-radius: max(var(--hero-stage-height), 50cqw);
+
+    .hero__stage { container-type: inline-size; }
+
+    .hero__visual {
+      clip-path: circle(var(--hero-arc-radius) at 50% calc(100% - var(--hero-arc-radius)));
+    }
+
+    .hero__image { object-position: center bottom; }
   }
+
+  &--camp { --hero-arc-radius: max(var(--hero-stage-height), 73.8cqw); }
 
   &__lead {
     position: relative;
@@ -168,10 +180,10 @@
 @media (max-width: 600px) {
   .hero {
     --hero-content-bottom: 71.1rem;
+    --hero-stage-height: 80rem;
 
     background-position: center 77.7rem;
     background-size: 53rem 35.4rem;
-    &__stage { min-height: 80rem; }
 
     &__visual {
       clip-path: shape(
@@ -181,6 +193,35 @@
         curve to 0 73.2rem with 75% 82.3rem / 25% 82.3rem,
         close
       );
+    }
+
+    &--wellness,
+    &--program,
+    &--camp {
+      // The mobile export is 362 × 800, with a 71px arc.
+      --hero-arc-width: max(100cqw, 36.2rem);
+      --hero-arc-depth: calc(var(--hero-arc-width) * .1961);
+      --hero-arc-left: calc(50% - var(--hero-arc-width) / 2);
+      --hero-arc-right: calc(50% + var(--hero-arc-width) / 2);
+      --hero-arc-bottom: calc(100% - .1rem);
+      --hero-arc-edge: calc(var(--hero-arc-bottom) - var(--hero-arc-depth));
+      --hero-arc-control: calc(var(--hero-arc-bottom) - var(--hero-arc-depth) * .38);
+
+      .hero__visual {
+        clip-path: shape(
+          from var(--hero-arc-left) 0,
+          line to var(--hero-arc-right) 0,
+          line to var(--hero-arc-right) var(--hero-arc-edge),
+          curve to 50% var(--hero-arc-bottom) with calc(50% + var(--hero-arc-width) * .368) var(--hero-arc-control) / calc(50% + var(--hero-arc-width) * .193) var(--hero-arc-bottom),
+          curve to var(--hero-arc-left) var(--hero-arc-edge) with calc(50% - var(--hero-arc-width) * .193) var(--hero-arc-bottom) / calc(50% - var(--hero-arc-width) * .368) var(--hero-arc-control),
+          close
+        );
+      }
+    }
+
+    &--program,
+    &--camp {
+      --hero-resort-shade: linear-gradient(180deg, transparent 34.625%, rgb(0 0 0 / 60%));
     }
 
     &__lead {
@@ -382,7 +423,7 @@
     &::after { display: none; }
     .hero__visual::after {
       display: block;
-      background: linear-gradient(180deg, transparent 36%, var(--color-hero-resort-shade));
+      background: var(--hero-resort-shade, linear-gradient(180deg, transparent 36%, var(--color-hero-resort-shade)));
     }
 
     .hero__lead { padding-top: 14.6rem; }
