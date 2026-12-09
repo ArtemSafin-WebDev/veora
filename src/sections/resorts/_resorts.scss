@@ -57,10 +57,10 @@
     &::-webkit-scrollbar { display: none; }
   }
 
-  &__viewport { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
-  &__viewport::-webkit-scrollbar { display: none; }
+  &__map-panel { isolation: isolate; }
   &__map { position: relative; width: 100%; }
   &__map-image { display: block; width: 100%; height: auto; }
+  &__map:has(> .resorts__pin[aria-expanded='true']) > .resorts__pin[aria-expanded='false'] { opacity: .3; }
   &__pin {
     position: absolute;
     left: var(--pin-x);
@@ -77,7 +77,11 @@
     cursor: pointer;
     transform: translate(-50%, calc(-100% + 1rem));
 
-    &:hover .resorts__pin-label { background: var(--color-surface-soft); }
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity .2s ease;
+    }
+
+    &[aria-expanded='true'] { z-index: 1; }
     &[aria-expanded='true'] .resorts__pin-label { visibility: hidden; }
   }
 
@@ -99,6 +103,13 @@
   & [hidden] { display: none; }
 }
 
+@media (hover: hover) {
+  .resorts__map:has(> .resorts__pin:hover) {
+    > .resorts__pin { opacity: .3; }
+    > .resorts__pin:hover { z-index: 2; opacity: 1; }
+  }
+}
+
 @media (max-width: 900px) {
   .resorts {
     margin-bottom: 8rem;
@@ -112,7 +123,16 @@
     &__body { padding-top: 0; }
     &__filters { top: 1.9rem; left: -1.2rem; max-width: calc(100% + 2.4rem); padding-inline: 1.2rem; }
     &__map-panel { margin-top: -2.1rem; }
-    &__viewport { display: flex; margin-inline: -1.2rem; padding-inline: 1.2rem; }
+    &__viewport {
+      display: flex;
+      margin-inline: -1.2rem;
+      padding-inline: 1.2rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar { display: none; }
+    }
     &__map { flex: 0 0 auto; width: max-content; }
     &__map-image { width: auto; height: 59.3rem; max-width: none; }
     &__list { padding-top: 7.9rem; }

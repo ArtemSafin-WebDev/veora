@@ -39,9 +39,11 @@ document.querySelectorAll<HTMLElement>('[data-resorts]').forEach((section) => {
     const viewWidth = visual?.width ?? document.documentElement.clientWidth;
     const viewHeight = visual?.height ?? window.innerHeight;
     const center = point.left + point.width / 2;
+    const outsideScrollableMap = getComputedStyle(viewport).overflowX === 'auto'
+      && (center < clip.left || center > clip.right);
 
     // A popover must not remain detached when its point leaves the scrolling map.
-    if (center < Math.max(clip.left, viewLeft) || center > Math.min(clip.right, viewLeft + viewWidth)
+    if (outsideScrollableMap || center < viewLeft || center > viewLeft + viewWidth
       || point.bottom < viewTop || point.top > viewTop + viewHeight) {
       closePopover();
       return;
