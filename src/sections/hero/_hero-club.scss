@@ -2,8 +2,26 @@ body.page-wellness-club {
   --color-page-background: var(--color-surface);
 
   .hero { margin-bottom: 8rem; background: none; }
+  .hero__visual::after { display: none; }
   .hero__description, .hero__text { width: 85.4rem; }
   .hero__action { margin-top: 1.2rem; }
+}
+
+@media (min-width: 601px) {
+  body.page-wellness-club {
+    .hero__image { object-position: center bottom; }
+
+    @media (max-height: 1088px) {
+      @supports (object-view-box: inset(0)) {
+        // Crop the transparent border in the source so the CSS arc defines the visible edge.
+        .hero__image { object-view-box: inset(0 18% 25%); object-position: center; }
+      }
+
+      @supports not (object-view-box: inset(0)) {
+        .hero { --hero-stage-height: var(--hero-stage-max); }
+      }
+    }
+  }
 }
 
 @media (max-width: 600px) {
