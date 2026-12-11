@@ -450,7 +450,7 @@
   "hero": {
     "variant": "resort",
     "title": "Возьмите лучшее: классический южный отдых и современный подход к оздоровлению.",
-    "image": "/assets/resorts/south.webp",
+    "image": "/assets/hero/resort.png",
     "mobileImage": "/assets/hero/resort-mobile.png",
     "brandMark": "hero-brand-mark-resort",
     "brandMarkMobile": "hero-brand-mark-mobile-resort",
