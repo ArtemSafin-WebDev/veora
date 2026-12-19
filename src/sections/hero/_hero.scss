@@ -51,13 +51,14 @@
   }
 
   @media (min-width: 601px) {
-    @supports (width: calc(1px * (1px / 1px))) and (clip-path: shape(from 0 0, arc to 100% 0 of 100% cw, close)) {
+    @supports (clip-path: shape(from 0 0, arc to 100% 0 of 100% cw, close)) {
       &--wellness,
       &--program,
       &--camp {
-        --hero-arc-radius: max(100.8rem, 50cqw);
-        // The circular segment is the radius minus the distance from the center to the chord.
-        --hero-arc-depth: calc(var(--hero-arc-radius) * (1 - cos(asin(50cqw / var(--hero-arc-radius)))));
+        // The 1366px design has a 1008px radius and a 266.67px drop.
+        // WebKit miscalculates the grid row when its size uses cos(asin(...)).
+        --hero-arc-radius: 73.7921cqw;
+        --hero-arc-depth: 19.5217cqw;
 
         .hero__visual {
           clip-path: shape(
@@ -69,8 +70,6 @@
           );
         }
       }
-
-      &--camp { --hero-arc-radius: max(100.8rem, 73.8cqw); }
     }
   }
 
