@@ -8,11 +8,6 @@ document.querySelectorAll<HTMLElement>('[data-filters]').forEach((root) => {
   const dialog = root.querySelector<HTMLDialogElement>('dialog');
   if (!form || !desktop || !mobile || !dialog) return;
 
-  // Bitrix reads data-action for AJAX submissions. The current query may contain cleared filters.
-  if (form.classList.contains('js-form-filter') && !form.dataset.action) {
-    form.dataset.action = window.location.pathname;
-  }
-
   const breakpoint = window.matchMedia('(max-width: 900px)');
   const modal = getModal(dialog);
   const syncLayout = () => {
