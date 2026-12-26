@@ -50,6 +50,9 @@
     <div class="site-header__actions">
       {{ account(header, site.footer.contacts) }}
       <button class="button site-header__booking" type="button" data-header-toggle="booking" aria-expanded="false" aria-controls="header-booking">{{ header.bookingLabel }}{{ icon(header.assets.bookingArrow, '', 2) }}</button>
+      <div class="site-header__panel site-header__panel--booking" id="header-booking" data-header-panel="booking" hidden inert>
+        {% for item in page.bookingActions or site.footer.booking %}<a class="site-header__booking-option" href="{{ item.href }}"><span>{{ item.title }}</span><span class="site-header__booking-caption">{{ item.cta }}</span></a>{% endfor %}
+      </div>
       <button class="site-header__burger" type="button" data-header-toggle="menu" aria-expanded="false" aria-controls="header-menu" aria-label="{{ header.openMenuLabel }}" data-open-label="{{ header.openMenuLabel }}" data-close-label="{{ header.closeMenuLabel }}">
         {{ icon(header.assets.burger, 'site-header__burger-icon site-header__burger-icon--desktop', 3.6) }}{{ icon(header.assets.burgerMobile, 'site-header__burger-icon site-header__burger-icon--mobile', 4) }}
       </button>
@@ -99,9 +102,6 @@
       {% endif %}
     </nav>
     {{ account(header, site.footer.contacts, true) }}
-  </div>
-  <div class="site-header__panel site-header__panel--booking" id="header-booking" data-header-panel="booking" hidden>
-    {% for item in page.bookingActions or site.footer.booking %}<a class="site-header__booking-option" href="{{ item.href }}"><span>{{ item.title }}</span><span class="site-header__booking-caption">{{ item.cta }}</span></a>{% endfor %}
   </div>
   </div>
 </header>

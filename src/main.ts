@@ -37,6 +37,9 @@ import './sections/club-articles/club-articles';
 import './sections/camp-accommodation/camp-accommodation';
 import Swiper from 'swiper';
 import { Navigation } from 'swiper/modules';
+import { initAnchorNavigation } from './utils/anchor-navigation';
+
+initAnchorNavigation();
 
 const newsSlider = document.querySelector<HTMLElement>('[data-news] .news__slider');
 
