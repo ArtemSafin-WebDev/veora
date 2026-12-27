@@ -14,25 +14,55 @@ export class Modal {
   private closing = false;
 
   constructor(private dialog: HTMLDialogElement) {
+    // Перехватываем Escape на window в фазе capture,
+    // т.к. фокус может быть на body (например, после блокировки инпутов формы).
+    window.addEventListener(
+        'keydown',
+        (event) => {
+          if (event.key === 'Escape' && this.dialog.open && this.isLocked()) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        },
+        true
+    );
+
     dialog.addEventListener('cancel', (event) => {
       event.preventDefault();
+      if (this.isLocked()) return;
       void this.close();
     });
+
     dialog.addEventListener('click', (event) => {
-      if (event.target instanceof Element && event.target.closest('[data-modal-close]')) void this.close();
+      if (event.target instanceof Element && event.target.closest('[data-modal-close]')) {
+        if (this.isLocked()) return;
+        void this.close();
+      }
     });
 
     // Only a press and release on the background dismisses the dialog, never a swipe.
     let backgroundPress = false;
-    dialog.addEventListener('pointerdown', (event) => { backgroundPress = event.target === dialog; });
+    dialog.addEventListener('pointerdown', (event) => {
+      backgroundPress = event.target === dialog && !this.isLocked();
+    });
     dialog.addEventListener('pointerup', (event) => {
-      if (backgroundPress && event.target === dialog) void this.close();
+      if (backgroundPress && event.target === dialog && !this.isLocked()) void this.close();
       backgroundPress = false;
     });
     dialog.addEventListener('pointercancel', () => { backgroundPress = false; });
+
     dialog.addEventListener('close', () => {
       // A queued native close event may arrive after this dialog has reopened.
       if (dialog.open) return;
+
+      // Страховка: если Chrome принудительно закрыл диалог (CloseWatcher),
+      // а форма всё ещё в состоянии loading — мгновенно возвращаем модалку.
+      if (!this.closing && this.isLocked()) {
+        dialog.showModal();
+        dialog.setAttribute('data-modal-visible', '');
+        return;
+      }
+
       this.revision++;
       this.closing = false;
       dialog.removeAttribute('data-modal-visible');
@@ -41,6 +71,10 @@ export class Modal {
       if (this.opener?.isConnected) this.opener.focus({ preventScroll: true });
       dialog.dispatchEvent(new CustomEvent('modal:close'));
     });
+  }
+
+  private isLocked(): boolean {
+    return this.dialog.querySelector('form.loading') !== null;
   }
 
   open(trigger?: HTMLElement) {
@@ -59,8 +93,9 @@ export class Modal {
     });
   }
 
-  async close() {
+  async close(force = false) {
     if (!this.dialog.open || this.closing) return;
+    if (!force && this.isLocked()) return;
     const revision = ++this.revision;
     this.closing = true;
     this.dialog.dispatchEvent(new CustomEvent('modal:closing'));
