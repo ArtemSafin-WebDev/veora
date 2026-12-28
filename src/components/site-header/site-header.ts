@@ -6,7 +6,7 @@ if (header) {
   const mobile = window.matchMedia('(max-width: 1200px)');
   const toggles = Array.from(header.querySelectorAll<HTMLButtonElement>('[data-header-toggle]'));
   const panels = Array.from(header.querySelectorAll<HTMLElement>('[data-header-panel]'));
-  const bookingPanel = header.querySelector<HTMLElement>('[data-header-panel="booking"]')!;
+  const bookingPanel = header.querySelector<HTMLElement>('[data-header-panel="booking"]');
   const accordions = Array.from(header.querySelectorAll<HTMLElement>('[data-header-accordion]'));
   const backdrop = header.querySelector<HTMLElement>('[data-header-backdrop]')!;
   const bar = header.querySelector<HTMLElement>('.site-header__bar')!;
@@ -33,7 +33,7 @@ if (header) {
     if (!active) return;
     active = undefined;
     header.classList.remove('site-header--expanded');
-    bookingPanel.inert = true;
+    if (bookingPanel) bookingPanel.inert = true;
     panels.forEach((panel) => {
       panel.hidden = true;
       panel.removeAttribute('role');
@@ -67,7 +67,7 @@ if (header) {
     document.body.classList.add('site-header-scroll-locked');
     backdrop.hidden = false;
     panel.hidden = false;
-    if (name === 'booking') bookingPanel.inert = false;
+    if (name === 'booking') panel.inert = false;
     toggle.setAttribute('aria-expanded', 'true');
     if (toggle.dataset.closeLabel) toggle.setAttribute('aria-label', toggle.dataset.closeLabel);
     if (name === 'menu') setAccordion();
@@ -102,7 +102,7 @@ if (header) {
   });
   header.addEventListener(anchorNavigationEvent, () => close());
   document.addEventListener('focusin', (event) => {
-    if (active !== 'booking' || !(event.target instanceof Node)) return;
+    if (active !== 'booking' || !bookingPanel || !(event.target instanceof Node)) return;
     if (event.target !== opener && !bookingPanel.contains(event.target)) close();
   });
   document.addEventListener('keydown', (event) => {
